@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="pauls">
+<title>pauls · pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --cream:        #FAF7F2;
+  --cream-dark:   #F2EDE4;
+  --cream-border: #E8E0D4;
+  --petal:        #F5D9D0;
+  --petal-mid:    #EAB8AD;
+  --petal-dark:   #C8867A;
+  --sage:         #C8D5C0;
+  --sage-dark:    #8FA882;
+  --blush:        #F0D9E5;
+  --blush-dark:   #C9A0B8;
+  --latte:        #C9B49A;
+  --latte-dark:   #8B7355;
+  --ink:          #3D3530;
+  --ink-mid:      #6B5E57;
+  --ink-light:    #9B8E87;
+  --ink-faint:    #C4BBB4;
+  --white:        #FFFFFF;
+  --ff-display:   'Cormorant Garamond', Georgia, serif;
+  --ff-body:      'DM Sans', sans-serif;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    18px;
+  --radius-xl:    24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior: none;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+/* ─── HEADER ─────────────────────────────────────────── */
+.header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-border);
+  padding: 18px 20px 14px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-brand {
+  font-family: var(--ff-display);
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-style: italic;
+}
+.header-brand span { color: var(--petal-dark); font-style: normal; }
+.header-sub { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-top: -2px; }
+.header-actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--cream-border);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--ink-mid);
+  font-size: 17px; transition: all 0.15s;
+  position: relative;
+}
+.icon-btn:hover { background: var(--cream-dark); }
+.notif-dot {
+  width: 7px; height: 7px; background: var(--petal-dark);
+  border-radius: 50%; position: absolute; top: 5px; right: 5px;
+  border: 1.5px solid var(--white);
+}
+
+/* ─── NAV TABS ───────────────────────────────────────── */
+.nav {
+  display: flex;
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex: 1; min-width: 64px;
+  padding: 10px 6px 8px;
+  border: none; background: none;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-btn i { font-size: 19px; }
+.nav-btn.active { color: var(--petal-dark); border-bottom-color: var(--petal-dark); font-weight: 500; }
+
+/* ─── MAIN CONTENT ───────────────────────────────────── */
+.tab-content { padding: 20px; padding-bottom: 100px; }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────── */
+.section-label {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-light);
+  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.display-title {
+  font-family: var(--ff-display);
+  font-size: 28px; font-weight: 300; font-style: italic;
+  color: var(--ink); line-height: 1.1; margin-bottom: 20px;
+}
+
+/* ─── CARDS ──────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.card-soft {
+  background: var(--cream-dark);
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+/* ─── METRICS ────────────────────────────────────────── */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.metric {
+  background: var(--white);
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.metric-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 6px; }
+.metric-value { font-family: var(--ff-display); font-size: 24px; font-weight: 400; line-height: 1; }
+.metric-sub { font-size: 11px; color: var(--ink-light); margin-top: 4px; }
+.mv-petal { color: var(--petal-dark); }
+.mv-sage { color: var(--sage-dark); }
+.mv-latte { color: var(--latte-dark); }
+.mv-blush { color: var(--blush-dark); }
+
+/* ─── BADGES ─────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; letter-spacing: 0.05em;
+  padding: 3px 10px; border-radius: 20px; font-weight: 500;
+}
+.b-pending  { background: #FFF0ED; color: #B05A4A; }
+.b-partial  { background: #EDF4FF; color: #3A6BA8; }
+.b-done     { background: #EDF7ED; color: #3A7A3A; }
+.b-late     { background: #FFF0F0; color: #A03030; }
+.b-petal    { background: var(--petal); color: var(--petal-dark); }
+.b-sage     { background: var(--sage); color: var(--sage-dark); }
+
+/* ─── BUTTONS ────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; border-radius: 30px;
+  border: 1px solid var(--cream-border);
+  background: var(--white); color: var(--ink-mid);
+  font-family: var(--ff-body); font-size: 13px;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.btn:hover { background: var(--cream-dark); }
+.btn-primary {
+  background: var(--petal-dark); color: var(--white);
+  border-color: var(--petal-dark);
+}
+.btn-primary:hover { background: #B8766A; border-color: #B8766A; }
+.btn-sage { background: var(--sage); color: var(--sage-dark); border-color: var(--sage); }
+.btn-sage:hover { background: #B8C9B0; }
+.btn-sm { padding: 7px 14px; font-size: 12px; }
+.btn-full { width: 100%; }
+.btn-icon { padding: 8px; border-radius: 50%; width: 34px; height: 34px; }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover { background: var(--cream-dark); }
+.btn-danger { color: #A03030; border-color: #F7C1C1; }
+.btn-danger:hover { background: #FFF0F0; }
+
+/* ─── FORMS ──────────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+.form-label {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-light); margin-bottom: 7px; display: block;
+}
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+}
+.form-input:focus { border-color: var(--petal-mid); box-shadow: 0 0 0 3px rgba(234,184,173,0.2); }
+textarea.form-input { resize: none; min-height: 72px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ─── SIZE / TYPE PILLS ──────────────────────────────── */
+.pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.pill {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; border: 1px solid var(--cream-border);
+  background: var(--cream); color: var(--ink-mid);
+  cursor: pointer; transition: all 0.15s;
+}
+.pill:hover { border-color: var(--petal-mid); }
+.pill.active { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); font-weight: 500; }
+.pill.active-sage { background: var(--sage); border-color: var(--sage-dark); color: var(--sage-dark); font-weight: 500; }
+
+/* ─── ORDER CARD ─────────────────────────────────────── */
+.order-card {
+  background: var(--white);
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.order-card:hover { box-shadow: 0 4px 20px rgba(61,53,48,0.06); }
+.order-card-header { padding: 14px 16px 10px; display: flex; align-items: flex-start; gap: 10px; }
+.client-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--petal); border: 1px solid var(--petal-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display); font-size: 16px; font-style: italic;
+  color: var(--petal-dark); flex-shrink: 0;
+}
+.order-meta { flex: 1; min-width: 0; }
+.order-client-name { font-weight: 500; font-size: 14px; }
+.order-product-line { font-size: 12px; color: var(--ink-light); margin-top: 1px; }
+.order-design-note {
+  margin: 0 16px 10px;
+  padding: 8px 12px;
+  background: var(--cream-dark);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--petal-mid);
+  font-size: 12px; color: var(--ink-mid);
+  font-style: italic;
+}
+.order-detail-grid { padding: 0 16px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.od-item { }
+.od-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.od-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
+.order-progress { padding: 0 16px 10px; }
+.progress-track { height: 4px; background: var(--cream-dark); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s; background: var(--sage-dark); }
+.progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-light); margin-top: 4px; }
+.order-actions {
+  display: flex; gap: 6px; padding: 10px 14px;
+  border-top: 1px solid var(--cream-border);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.order-actions::-webkit-scrollbar { display: none; }
+
+/* ─── UPCOMING LIST ──────────────────────────────────── */
+.upcoming-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--cream-border); }
+.upcoming-item:last-child { border-bottom: none; }
+.upcoming-date-block { text-align: center; min-width: 44px; }
+.upcoming-day { font-family: var(--ff-display); font-size: 26px; font-weight: 400; line-height: 1; color: var(--ink); }
+.upcoming-month { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+.urgency-indicator { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.u-red    { background: #E06060; }
+.u-amber  { background: #E0A060; }
+.u-green  { background: var(--sage-dark); }
+
+/* ─── INVENTORY ──────────────────────────────────────── */
+.inv-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cream-border); }
+.inv-item:last-child { border-bottom: none; }
+.inv-label { flex: 1; }
+.inv-name { font-size: 13px; font-weight: 500; }
+.inv-status { font-size: 11px; color: var(--ink-light); margin-top: 1px; }
+.qty-controls { display: flex; align-items: center; gap: 10px; }
+.qty-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--cream-border); background: var(--cream); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: var(--ink-mid); transition: all 0.1s; line-height: 1; }
+.qty-btn:hover { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); }
+.qty-val { font-family: var(--ff-display); font-size: 20px; min-width: 28px; text-align: center; }
+
+/* ─── ALERTS ─────────────────────────────────────────── */
+.alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 10px; }
+.alert i { flex-shrink: 0; margin-top: 1px; font-size: 16px; }
+.alert-warn { background: #FFF8ED; border: 1px solid #F0D090; color: #8A6010; }
+.alert-ok   { background: #EDF7ED; border: 1px solid #C0E0C0; color: #3A7A3A; }
+.alert-pink { background: var(--petal); border: 1px solid var(--petal-mid); color: var(--petal-dark); }
+
+/* ─── EMPTY STATE ────────────────────────────────────── */
+.empty-state { text-align: center; padding: 48px 24px; }
+.empty-state-icon { font-size: 44px; color: var(--ink-faint); margin-bottom: 12px; }
+.empty-state-title { font-family: var(--ff-display); font-size: 22px; font-style: italic; color: var(--ink-mid); margin-bottom: 8px; }
+.empty-state-sub { font-size: 13px; color: var(--ink-light); line-height: 1.6; }
+
+/* ─── FAB ────────────────────────────────────────────── */
+.fab {
+  position: fixed; bottom: 90px; right: 20px;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--petal-dark); color: var(--white);
+  border: none; cursor: pointer; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(200,134,122,0.4);
+  z-index: 80; transition: all 0.2s;
+}
+.fab:hover { transform: scale(1.05); background: #B8766A; }
+.fab:active { transform: scale(0.97); }
+
+/* ─── BOTTOM NAV ─────────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  max-width: 480px; margin: 0 auto;
+  background: var(--white);
+  border-top: 1px solid var(--cream-border);
+  display: flex; z-index: 90;
+}
+.bottom-nav .nav-btn { font-size: 9px; padding: 10px 4px 12px; }
+
+/* ─── MODAL ──────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(61,53,48,0.3);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--cream);
+  border-radius: 24px 24px 0 0;
+  width: 100%; max-width: 480px;
+  max-height: 92vh; overflow-y: auto;
+  padding: 12px 22px 40px;
+  transform: translateY(30px); transition: transform 0.3s ease;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-handle { width: 36px; height: 4px; background: var(--ink-faint); border-radius: 2px; margin: 8px auto 20px; }
+.modal-title { font-family: var(--ff-display); font-size: 22px; font-style: italic; font-weight: 300; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+
+/* ─── PAYMENT SPLIT UI ───────────────────────────────── */
+.payment-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.payment-box { border: 1.5px solid var(--cream-border); border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer; transition: all 0.15s; }
+.payment-box.selected { border-color: var(--petal-mid); background: var(--petal); }
+.payment-box-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
+.payment-box-val { font-family: var(--ff-display); font-size: 20px; font-weight: 400; }
+
+/* ─── FILTER CHIPS ───────────────────────────────────── */
+.filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-chip { padding: 7px 16px; border-radius: 20px; font-size: 12px; border: 1px solid var(--cream-border); background: var(--white); color: var(--ink-mid); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+.filter-chip.active { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); font-weight: 500; }
+
+/* ─── DETAIL ROW ─────────────────────────────────────── */
+.detail-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cream-border); font-size: 13px; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { color: var(--ink-light); }
+.detail-val { font-weight: 500; }
+
+/* ─── CALENDAR INFO ──────────────────────────────────── */
+.cal-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--cream-border); }
+.cal-step:last-child { border-bottom: none; }
+.cal-num { width: 28px; height: 28px; border-radius: 50%; background: var(--petal); color: var(--petal-dark); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cal-step-body { flex: 1; }
+.cal-step-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.cal-step-desc { font-size: 12px; color: var(--ink-light); line-height: 1.5; }
+
+/* ─── QUICK ADD STRIP ────────────────────────────────── */
+.quick-strip { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
+.quick-strip::-webkit-scrollbar { display: none; }
+.quick-card { flex-shrink: 0; background: var(--white); border: 1px solid var(--cream-border); border-radius: var(--radius-md); padding: 12px 16px; cursor: pointer; text-align: center; min-width: 90px; transition: all 0.15s; }
+.quick-card:hover { border-color: var(--petal-mid); background: var(--petal); }
+.quick-card i { font-size: 22px; color: var(--ink-light); display: block; margin-bottom: 4px; }
+.quick-card:hover i { color: var(--petal-dark); }
+.quick-card span { font-size: 11px; color: var(--ink-mid); }
+
+/* ─── TAGS INPUT ─────────────────────────────────────── */
+.tag-input-wrap { border: 1px solid var(--cream-border); border-radius: var(--radius-md); padding: 8px 12px; background: var(--white); cursor: text; min-height: 46px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag-input-wrap:focus-within { border-color: var(--petal-mid); box-shadow: 0 0 0 3px rgba(234,184,173,0.2); }
+.tag-bubble { background: var(--petal); color: var(--petal-dark); border-radius: 20px; padding: 3px 10px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+.tag-bubble button { border: none; background: none; cursor: pointer; color: var(--petal-dark); font-size: 14px; line-height: 1; padding: 0; }
+
+/* ─── PRINT / RECEIPT ────────────────────────────────── */
+.receipt-preview { border: 1px dashed var(--cream-border); border-radius: var(--radius-md); padding: 16px; background: var(--cream-dark); font-family: var(--ff-body); font-size: 12px; }
+
+/* animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: fadeUp 0.25s ease both; }
+
+@media (max-width: 360px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+<div class="app" id="app">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div>
+      <div class="header-brand">pauls<span>.</span></div>
+      <div class="header-sub">gestión de pedidos</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-btn" title="buscar"><i class="ti ti-search"></i></button>
+      <button class="icon-btn" id="notif-btn" title="alertas">
+        <i class="ti ti-bell"></i>
+        <span class="notif-dot" id="notif-dot" style="display:none"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── TOP NAV ── -->
+  <nav class="nav" id="top-nav">
+    <button class="nav-btn active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Inicio</button>
+    <button class="nav-btn" data-tab="orders"><i class="ti ti-clipboard-list"></i>Pedidos</button>
+    <button class="nav-btn" data-tab="inventory"><i class="ti ti-shirt"></i>Prendas</button>
+    <button class="nav-btn" data-tab="clients"><i class="ti ti-users"></i>Clientes</button>
+    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar-event"></i>Agenda</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB: DASHBOARD
+  ═══════════════════════════════════════════════════ -->
+  <div id="tab-dashboard" class="tab-content">
+
+    <div class="display-title">hola, buenas tardes 🌸</div>
+
+    <!-- metrics -->
+    <div class="metric-grid" id="dash-metrics">
+      <div class="metric">
+        <div class="metric-label">por cobrar</div>
+        <div class="metric-value mv-petal" id="m-pendiente">$0</div>
+        <div class="metric-sub" id="m-pendiente-sub">0 pedidos activos</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">ya cobrado</div>
+        <div class="metric-value mv-sage" id="m-cobrado">$0</div>
+        <div class="metric-sub">total histórico</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">piezas pendientes</div>
+        <div class="metric-value mv-latte" id="m-piezas">0</div>
+        <div class="metric-sub">por bordar / entregar</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">retrasados</div>
+        <div class="metric-value mv-blush" id="m-retrasados">0</div>
+        <div class="metric-sub" id="m-retrasados-sub">todo al día ✓</div>
+      </div>
+    </div>
+
+    <!-- quick access -->
+    <div class="section-label">acceso rápido</div>
+    <div class="quick-strip">
+      <div class="quick-card" onclick="openNewOrder()">
+        <i class="ti ti-plus"></i>
+        <span>nuevo pedido</span>
+      </div>
+      <div class="quick-card" onclick="switchTab('inventory')">
+        <i class="ti ti-shirt"></i>
+        <span>inventario</span>
+      </div>
+      <div class="quick-card" onclick="switchTab('clients')">
+        <i class="ti ti-users"></i>
+        <span>clientes</span>
+      </div>
+      <div class="quick-card" onclick="exportCSV()">
+        <i class="ti ti-download"></i>
+        <span>exportar</span>
+      </div>
+    </div>
+
+    <!-- upcoming deliveries -->
+    <div class="section-label" style="margin-top:4px">próximas entregas</div>
+    <div class="card" id="dash-upcoming"></div>
+
+    <!-- who owes -->
+    <div class="section-label" style="margin-top:4px">quién debe</div>
+    <div class="card" id="dash-debtors"></div>
+
+    <!-- inventory alerts -->
+    <div class="section-label" style="margin-top:4px">alertas de prendas</div>
+    <div id="dash-inventory-alerts"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB: ORDERS
+  ═══════════════════════════════════════════════════ -->
+  <div id="tab-orders" class="tab-content" style="display:none">
+    <div class="display-title">pedidos</div>
+    <div class="filter-row" id="order-filters">
+      <div class="filter-chip active" data-filter="all">Todos</div>
+      <div class="filter-chip" data-filter="pending">Sin anticipo</div>
+      <div class="filter-chip" data-filter="partial">Con anticipo</div>
+      <div class="filter-chip" data-filter="done">Entregados</div>
+      <div class="filter-chip" data-filter="late">Retrasados</div>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB: INVENTORY
+  ═══════════════════════════════════════════════════ -->
+  <div id="tab-inventory" class="tab-content" style="display:none">
+    <div class="display-title">mis prendas</div>
+
+    <div class="section-label">
+      stock disponible
+      <button class="btn btn-sm btn-primary" onclick="openAddInventory()">
+        <i class="ti ti-plus"></i> agregar
+      </button>
+    </div>
+    <div class="card" id="inv-list-wrap"><div class="inv-list" id="inv-list"></div></div>
+
+    <div class="section-label" style="margin-top:16px">qué necesitas comprar</div>
+    <div class="card" id="needs-card"></div>
+
+    <div class="section-label" style="margin-top:16px">resumen por tipo</div>
+    <div class="card" id="inv-summary"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB: CLIENTS
+  ═══════════════════════════════════════════════════ -->
+  <div id="tab-clients" class="tab-content" style="display:none">
+    <div class="display-title">mis clientes</div>
+    <div id="clients-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TAB: CALENDAR / AGENDA
+  ═══════════════════════════════════════════════════ -->
+  <div id="tab-calendar" class="tab-content" style="display:none">
+    <div class="display-title">agenda</div>
+
+    <div class="alert alert-pink" style="margin-bottom:20px">
+      <i class="ti ti-calendar-star"></i>
+      <div>Toca el botón <strong>📅</strong> en cualquier pedido para descargar el evento y agregarlo a tu Calendario de iPhone/iPad.</div>
+    </div>
+
+    <div class="section-label">cómo agregar al calendario</div>
+    <div class="card">
+      <div class="cal-step">
+        <div class="cal-num">1</div>
+        <div class="cal-step-body">
+          <div class="cal-step-title">Abre el pedido</div>
+          <div class="cal-step-desc">Ve a la pestaña <em>Pedidos</em> y toca el ícono de calendario <i class="ti ti-calendar-plus" style="font-size:13px"></i> en el pedido que quieras.</div>
+        </div>
+      </div>
+      <div class="cal-step">
+        <div class="cal-num">2</div>
+        <div class="cal-step-body">
+          <div class="cal-step-title">Se descarga un archivo .ics</div>
+          <div class="cal-step-desc">Se descarga automáticamente. En iPhone/iPad iOS lo abre directamente la app de <strong>Calendario</strong>.</div>
+        </div>
+      </div>
+      <div class="cal-step">
+        <div class="cal-num">3</div>
+        <div class="cal-step-body">
+          <div class="cal-step-title">Confirma en Calendario</div>
+          <div class="cal-step-desc">Toca "Agregar" en la pantalla que aparece. El evento incluye el nombre del cliente, diseño y lo que falta por cobrar.</div>
+        </div>
+      </div>
+      <div class="cal-step">
+        <div class="cal-num">4</div>
+        <div class="cal-step-body">
+          <div class="cal-step-title">Tip: instala como app</div>
+          <div class="cal-step-desc">En Safari, toca el botón Compartir (<i class="ti ti-upload" style="font-size:13px"></i>) → <strong>"Agregar a pantalla de inicio"</strong> para tener pauls como app nativa en tu iPad.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:16px">próximas entregas</div>
+    <div class="card" id="cal-list"></div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="fab-btn" onclick="openNewOrder()" aria-label="nuevo pedido">
+    <i class="ti ti-plus"></i>
+  </button>
+
+  <!-- Bottom nav (mobile) -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Inicio</button>
+    <button class="nav-btn" data-tab="orders"><i class="ti ti-clipboard-list"></i>Pedidos</button>
+    <button class="nav-btn" data-tab="inventory"><i class="ti ti-shirt"></i>Prendas</button>
+    <button class="nav-btn" data-tab="clients"><i class="ti ti-users"></i>Clientes</button>
+    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar-event"></i>Agenda</button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MODAL: NEW / EDIT ORDER
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-order">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="order-modal-title">
+      <i class="ti ti-clipboard-plus" style="color:var(--petal-dark)"></i>
+      <span id="order-modal-label">nuevo pedido</span>
+    </div>
+    <div id="order-form-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: ADD INVENTORY -->
+<div class="modal-overlay" id="modal-inv">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-shirt" style="color:var(--petal-dark)"></i> agregar prenda</div>
+    <div class="form-group">
+      <label class="form-label">tipo de prenda</label>
+      <input class="form-input" id="inv-type" list="inv-type-list" placeholder="Playera, Hoodie, Sudadera...">
+      <datalist id="inv-type-list">
+        <option value="Playera"><option value="Hoodie"><option value="Sudadera"><option value="Polo">
+        <option value="Camiseta sin mangas"><option value="Top"><option value="Pieza propia">
+      </datalist>
+    </div>
+    <div class="form-group">
+      <label class="form-label">talla</label>
+      <div class="pill-group" id="inv-size-pills">
+        <div class="pill" data-size="XS">XS</div><div class="pill" data-size="S">S</div>
+        <div class="pill" data-size="M">M</div><div class="pill" data-size="L">L</div>
+        <div class="pill" data-size="XL">XL</div><div class="pill" data-size="2XL">2XL</div>
+        <div class="pill" data-size="3XL">3XL</div><div class="pill" data-size="Única">Única</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">cantidad</label>
+      <input class="form-input" id="inv-qty" type="number" min="1" value="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">costo por pieza (opcional)</label>
+      <input class="form-input" id="inv-cost" type="number" min="0" placeholder="0">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-primary btn-full" onclick="saveInventoryItem()"><i class="ti ti-plus"></i> agregar</button>
+      <button class="btn" onclick="closeModal('modal-inv')"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COBRAR -->
+<div class="modal-overlay" id="modal-cobrar">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-cash" style="color:var(--sage-dark)"></i> registrar pago</div>
+    <div id="cobrar-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: SEARCH -->
+<div class="modal-overlay" id="modal-search">
+  <div class="modal" style="border-radius:24px 24px 0 0">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-search" style="color:var(--petal-dark)"></i> buscar</div>
+    <input class="form-input" id="search-input" placeholder="Cliente, diseño, producto..." style="margin-bottom:16px">
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════ */
+const SIZES   = ['XS','S','M','L','XL','2XL','3XL','Única'];
+const TYPES   = ['Playera','Hoodie','Sudadera','Polo','Camiseta sin mangas','Top','Pieza propia'];
+const COLORS  = ['Blanca','Negra','Gris','Beige','Rosa','Azul marino','Roja','Verde olivo','Morada','Personalizada'];
+const STORAGE_KEY = 'pauls_v3';
+
+let state = { orders: [], inventory: {}, clients: [], nextId: 1, settings: { name: 'pauls' } };
+let editingOrderId = null;
+let selectedSize   = 'M';
+let selectedType   = 'Playera';
+let invSelectedSize = 'M';
+let currentFilter  = 'all';
+let activeTab      = 'dashboard';
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function load() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) { const p = JSON.parse(s); state = { ...state, ...p }; }
+    if (!state.inventory) state.inventory = {};
+    if (!state.clients)   state.clients   = [];
+    if (!state.settings)  state.settings  = { name: 'pauls' };
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + Number(n || 0).toLocaleString('es-MX');
+const fmtDate = s => { const d = new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}); };
+const fmtDateShort = s => { const d = new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'}); };
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const daysUntil = s => Math.round((new Date(s+'T00:00:00') - today()) / 86400000);
+const initials = name => name.trim().split(' ').slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const todayStr = () => new Date().toISOString().split('T')[0];
+
+function getStatus(o) {
+  if (o.status === 'done') return 'done';
+  const d = daysUntil(o.delivery);
+  if (d < 0) return 'late';
+  if (o.paid >= o.total) return 'done';
+  if (o.paid > 0) return 'partial';
+  return 'pending';
+}
+
+function statusBadge(st) {
+  const map = {
+    pending:  ['b-pending',  'sin anticipo'],
+    partial:  ['b-partial',  'con anticipo'],
+    done:     ['b-done',     'entregado'],
+    late:     ['b-late',     'retrasado'],
+  };
+  const [cls, label] = map[st] || map.pending;
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+function greetingByHour() {
+  const h = new Date().getHours();
+  if (h < 12) return 'hola, buenos días 🌸';
+  if (h < 19) return 'hola, buenas tardes 🌸';
+  return 'hola, buenas noches ✨';
+}
+
+/* ═══════════════════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════════════════ */
+const TABS = ['dashboard','orders','inventory','clients','calendar'];
+
+function switchTab(tab) {
+  activeTab = tab;
+  TABS.forEach(t => { $(('tab-'+t)).style.display = t === tab ? 'block' : 'none'; });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  $('fab-btn').style.display = ['dashboard','orders'].includes(tab) ? 'flex' : 'none';
+  renderAll();
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+/* ═══════════════════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════════════════ */
+function openModal(id) {
+  const el = $(id);
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  $(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+
+/* ═══════════════════════════════════════════════════════
+   RENDER DASHBOARD
+═══════════════════════════════════════════════════════ */
+function renderDashboard() {
+  // greeting
+  const disp = document.querySelector('#tab-dashboard .display-title');
+  if (disp) disp.textContent = greetingByHour();
+
+  const active = state.orders.filter(o => getStatus(o) !== 'done');
+  const totalPending = active.reduce((a,o) => a + (o.total - o.paid), 0);
+  const totalCobrado = state.orders.reduce((a,o) => a + o.paid, 0);
+  const piezas = active.reduce((a,o) => a + (parseInt(o.qty)||1), 0);
+  const late = state.orders.filter(o => getStatus(o) === 'late').length;
+
+  $('m-pendiente').textContent    = fmt(totalPending);
+  $('m-pendiente-sub').textContent = `${active.length} pedido${active.length!==1?'s':''} activo${active.length!==1?'s':''}`;
+  $('m-cobrado').textContent      = fmt(totalCobrado);
+  $('m-piezas').textContent       = piezas;
+  $('m-retrasados').textContent   = late;
+  $('m-retrasados-sub').textContent = late === 0 ? 'todo al día ✓' : `${late} necesita${late>1?'n':''} atención`;
+
+  // notif dot
+  $('notif-dot').style.display = late > 0 ? 'block' : 'none';
+
+  // upcoming
+  const upcoming = [...active].sort((a,b) => new Date(a.delivery)-new Date(b.delivery)).slice(0,6);
+  $('dash-upcoming').innerHTML = upcoming.length === 0
+    ? emptyMini('¡No hay entregas pendientes! 🎉')
+    : upcoming.map(o => {
+        const d = daysUntil(o.delivery);
+        const dot = d < 0 ? 'u-red' : d <= 3 ? 'u-amber' : 'u-green';
+        const dl = new Date(o.delivery+'T00:00:00');
+        const dayLabel = d < 0 ? `hace ${Math.abs(d)}d` : d === 0 ? 'hoy' : `en ${d}d`;
+        return `<div class="upcoming-item">
+          <div class="upcoming-date-block">
+            <div class="upcoming-day">${dl.getDate()}</div>
+            <div class="upcoming-month">${dl.toLocaleDateString('es-MX',{month:'short'})}</div>
+          </div>
+          <div class="urgency-indicator ${dot}"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.client}</div>
+            <div style="font-size:11px;color:var(--ink-light)">${o.product} ${o.size} · ${o.qty||1} pza</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:11px;color:var(--ink-light);margin-bottom:3px">${dayLabel}</div>
+            ${statusBadge(getStatus(o))}
+          </div>
+        </div>`;
+      }).join('');
+
+  // debtors
+  const debtors = state.orders.filter(o => o.paid < o.total && getStatus(o) !== 'done').sort((a,b)=>(b.total-b.paid)-(a.total-a.paid));
+  $('dash-debtors').innerHTML = debtors.length === 0
+    ? emptyMini('Todos los pagos al corriente ✓')
+    : debtors.map(o => `
+      <div class="detail-row">
+        <div>
+          <div style="font-size:13px;font-weight:500">${o.client}</div>
+          <div style="font-size:11px;color:var(--ink-light)">${(o.design||'').slice(0,30)||o.product}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:500;color:var(--petal-dark)">${fmt(o.total-o.paid)}</div>
+          <div style="font-size:11px;color:var(--ink-light)">de ${fmt(o.total)}</div>
+        </div>
+      </div>`).join('');
+
+  // inventory alerts
+  renderInventoryAlerts();
+}
+
+function emptyMini(txt) {
+  return `<div style="text-align:center;padding:20px;color:var(--ink-light);font-size:13px">${txt}</div>`;
+}
+
+function renderInventoryAlerts() {
+  const needed = {};
+  state.orders.filter(o => getStatus(o) !== 'done').forEach(o => {
+    const key = `${o.product}-${o.size}`;
+    needed[key] = (needed[key]||0) + (parseInt(o.qty)||1);
+  });
+  const alerts = [];
+  for (const [key, qty] of Object.entries(needed)) {
+    const have = state.inventory[key]?.qty || 0;
+    if (have < qty) alerts.push({ key, have, need: qty, deficit: qty - have });
+  }
+  const el = $('dash-inventory-alerts');
+  if (alerts.length === 0) {
+    el.innerHTML = `<div class="alert alert-ok"><i class="ti ti-circle-check"></i><div>Tienes stock suficiente para todos los pedidos activos.</div></div>`;
+  } else {
+    el.innerHTML = alerts.map(a => {
+      const [prod, size] = a.key.split('-');
+      return `<div class="alert alert-warn">
+        <i class="ti ti-alert-triangle"></i>
+        <div>Necesitas <strong>${a.deficit} más</strong> de <strong>${prod} ${size}</strong> · tienes ${a.have}, pedido requiere ${a.need}.</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER ORDERS
+═══════════════════════════════════════════════════════ */
+function renderOrders(filter) {
+  if (filter !== undefined) currentFilter = filter;
+  let list = [...state.orders];
+  if (currentFilter !== 'all') list = list.filter(o => getStatus(o) === currentFilter);
+  list.sort((a,b) => new Date(a.delivery)-new Date(b.delivery));
+
+  $('orders-list').innerHTML = list.length === 0
+    ? `<div class="empty-state anim-in">
+        <div class="empty-state-icon"><i class="ti ti-clipboard"></i></div>
+        <div class="empty-state-title">${currentFilter==='all' ? 'Aún no hay pedidos' : 'Ningún pedido aquí'}</div>
+        <div class="empty-state-sub">${currentFilter==='all' ? 'Toca el botón rosita para agregar tu primer pedido.' : 'Prueba con otro filtro.'}</div>
+       </div>`
+    : list.map(o => renderOrderCard(o)).join('');
+}
+
+function renderOrderCard(o) {
+  const st  = getStatus(o);
+  const pct = o.total > 0 ? Math.min(100, Math.round((o.paid / o.total) * 100)) : 0;
+  const d   = daysUntil(o.delivery);
+  const dayLabel = d < 0 ? `<span style="color:#A03030">retrasado ${Math.abs(d)}d</span>`
+                         : d === 0 ? `<span style="color:#8A6010">hoy</span>`
+                         : `en ${d} día${d!==1?'s':''}`;
+  return `
+  <div class="order-card anim-in">
+    <div class="order-card-header">
+      <div class="client-avatar">${initials(o.client)}</div>
+      <div class="order-meta">
+        <div class="order-client-name">${o.client}</div>
+        <div class="order-product-line">${o.product} · talla ${o.size} · ${o.qty||1} pza · ${o.color||''}</div>
+      </div>
+      ${statusBadge(st)}
+    </div>
+    ${o.design ? `<div class="order-design-note">"${o.design}"</div>` : ''}
+    <div class="order-detail-grid">
+      <div class="od-item">
+        <div class="od-label">entrega</div>
+        <div class="od-val" style="font-size:12px">${fmtDateShort(o.delivery)}<br><span style="font-weight:400;color:var(--ink-light);font-size:11px">${dayLabel}</span></div>
+      </div>
+      <div class="od-item">
+        <div class="od-label">total</div>
+        <div class="od-val">${fmt(o.total)}</div>
+      </div>
+      <div class="od-item">
+        <div class="od-label">falta cobrar</div>
+        <div class="od-val" style="color:${o.total-o.paid>0?'var(--petal-dark)':'var(--sage-dark)'}">${fmt(o.total-o.paid)}</div>
+      </div>
+    </div>
+    <div class="order-progress">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct===100?'var(--sage-dark)':'var(--petal-dark)'}"></div></div>
+      <div class="progress-info"><span>${fmt(o.paid)} pagado</span><span>${pct}%</span></div>
+    </div>
+    ${o.notes ? `<div style="padding:0 16px 10px;font-size:12px;color:var(--ink-light)"><i class="ti ti-note" style="font-size:12px"></i> ${o.notes}</div>` : ''}
+    <div class="order-actions">
+      ${st!=='done'?`<button class="btn btn-sm btn-sage" onclick="openCobrar(${o.id})"><i class="ti ti-cash"></i> cobrar</button>`:''}
+      ${st!=='done'?`<button class="btn btn-sm btn-primary" onclick="markDone(${o.id})"><i class="ti ti-check"></i> entregar</button>`:''}
+      <button class="btn btn-sm" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button>
+      <button class="btn btn-sm" onclick="printReceipt(${o.id})"><i class="ti ti-receipt"></i></button>
+      <button class="btn btn-sm" onclick="editOrder(${o.id})"><i class="ti ti-edit"></i></button>
+      <button class="btn btn-sm btn-danger" onclick="deleteOrder(${o.id})"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ORDER FILTERS
+═══════════════════════════════════════════════════════ */
+document.querySelectorAll('#order-filters .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#order-filters .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderOrders(chip.dataset.filter);
+  });
+});
+
+/* ═══════════════════════════════════════════════════════
+   ORDER FORM
+═══════════════════════════════════════════════════════ */
+function openNewOrder(prefill) {
+  editingOrderId = null;
+  selectedSize   = 'M';
+  selectedType   = 'Playera';
+  $('order-modal-label').textContent = 'nuevo pedido';
+  buildOrderForm(prefill || {});
+  openModal('modal-order');
+}
+
+function editOrder(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  editingOrderId = id;
+  selectedSize   = o.size;
+  selectedType   = o.product;
+  $('order-modal-label').textContent = 'editar pedido';
+  buildOrderForm(o);
+  openModal('modal-order');
+}
+
+function buildOrderForm(o) {
+  const clientList = state.clients.map(c=>`<option value="${c}">`).join('');
+  const today0 = todayStr();
+  $('order-form-body').innerHTML = `
+    <div class="form-group">
+      <label class="form-label">cliente</label>
+      <input class="form-input" id="f-client" list="f-client-list" placeholder="Nombre de quien pidió" value="${o.client||''}">
+      <datalist id="f-client-list">${clientList}</datalist>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">tipo de prenda</label>
+      <div class="pill-group" id="f-type-pills">
+        ${TYPES.map(t=>`<div class="pill${selectedType===t?' active':''}" onclick="selectType('${t}')">${t}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">talla</label>
+      <div class="pill-group" id="f-size-pills">
+        ${SIZES.map(s=>`<div class="pill${selectedSize===s?' active':''}" onclick="selectSize('${s}')">${s}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">color de prenda</label>
+      <input class="form-input" id="f-color" list="f-color-list" placeholder="Blanca, negra, beige..." value="${o.color||''}">
+      <datalist id="f-color-list">${COLORS.map(c=>`<option value="${c}">`).join('')}</datalist>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">cantidad de piezas</label>
+        <input class="form-input" id="f-qty" type="number" min="1" value="${o.qty||1}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">fecha de entrega</label>
+        <input class="form-input" id="f-delivery" type="date" value="${o.delivery||today0}" min="${today0}">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">descripción del diseño / bordado</label>
+      <textarea class="form-input" id="f-design" placeholder="Describe el bordado, iniciales, diseño personalizado...">${o.design||''}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">precio total</label>
+        <input class="form-input" id="f-total" type="number" min="0" placeholder="$0" value="${o.total||''}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">anticipo recibido</label>
+        <input class="form-input" id="f-paid" type="number" min="0" placeholder="$0" value="${o.paid||0}">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">contacto / teléfono (opcional)</label>
+      <input class="form-input" id="f-phone" placeholder="WhatsApp o teléfono" value="${o.phone||''}">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">notas internas</label>
+      <input class="form-input" id="f-notes" placeholder="Referencia de imagen, detalles especiales..." value="${o.notes||''}">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">urgente / prioritario</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
+        <input type="checkbox" id="f-urgent" ${o.urgent?'checked':''} style="width:18px;height:18px;accent-color:var(--petal-dark)">
+        Marcar como urgente
+      </label>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:8px;padding-top:8px">
+      <button class="btn btn-primary btn-full" onclick="saveOrder()">
+        <i class="ti ti-device-floppy"></i> guardar pedido
+      </button>
+      <button class="btn btn-icon" onclick="closeModal('modal-order')"><i class="ti ti-x"></i></button>
+    </div>
+  `;
+}
+
+function selectType(t) {
+  selectedType = t;
+  document.querySelectorAll('#f-type-pills .pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === t);
+  });
+}
+function selectSize(s) {
+  selectedSize = s;
+  document.querySelectorAll('#f-size-pills .pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === s);
+  });
+}
+
+function saveOrder() {
+  const client   = $('f-client').value.trim();
+  const delivery = $('f-delivery').value;
+  const total    = parseFloat($('f-total').value) || 0;
+  const paid     = Math.min(parseFloat($('f-paid').value) || 0, total);
+
+  if (!client)   { alert('Ingresa el nombre del cliente'); return; }
+  if (!delivery) { alert('Selecciona fecha de entrega'); return; }
+  if (!total)    { alert('Ingresa el precio total'); return; }
+
+  if (!state.clients.includes(client)) state.clients.push(client);
+
+  const data = {
+    client, delivery, total, paid,
+    product:  selectedType,
+    size:     selectedSize,
+    color:    $('f-color').value.trim(),
+    qty:      parseInt($('f-qty').value) || 1,
+    design:   $('f-design').value.trim(),
+    phone:    $('f-phone').value.trim(),
+    notes:    $('f-notes').value.trim(),
+    urgent:   $('f-urgent').checked,
+    status:   paid >= total ? 'done' : paid > 0 ? 'partial' : 'pending',
+    createdAt: new Date().toISOString(),
+  };
+
+  if (editingOrderId) {
+    const idx = state.orders.findIndex(o => o.id === editingOrderId);
+    state.orders[idx] = { ...state.orders[idx], ...data };
+  } else {
+    state.orders.push({ id: state.nextId++, ...data });
+  }
+
+  save();
+  closeModal('modal-order');
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════════════════
+   COBRAR / PAY
+═══════════════════════════════════════════════════════ */
+function openCobrar(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const rest = o.total - o.paid;
+  $('cobrar-body').innerHTML = `
+    <div class="card-soft" style="margin-bottom:16px">
+      <div style="font-weight:500;margin-bottom:8px">${o.client}</div>
+      <div class="detail-row"><span class="detail-label">Total del pedido</span><span class="detail-val">${fmt(o.total)}</span></div>
+      <div class="detail-row"><span class="detail-label">Ya pagado</span><span class="detail-val" style="color:var(--sage-dark)">${fmt(o.paid)}</span></div>
+      <div class="detail-row"><span class="detail-label">Falta por cobrar</span><span class="detail-val" style="color:var(--petal-dark)">${fmt(rest)}</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">monto recibido ahora</label>
+      <input class="form-input" id="cobrar-amount" type="number" min="1" max="${rest}" value="${rest}" placeholder="${fmt(rest)}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">método de pago</label>
+      <select class="form-input" id="cobrar-method">
+        <option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>PayPal</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-sage btn-full" onclick="saveCobro(${id})"><i class="ti ti-check"></i> registrar pago</button>
+      <button class="btn btn-icon" onclick="closeModal('modal-cobrar')"><i class="ti ti-x"></i></button>
+    </div>
+  `;
+  openModal('modal-cobrar');
+}
+
+function saveCobro(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const amount = parseFloat($('cobrar-amount').value) || 0;
+  if (amount <= 0) { alert('Ingresa un monto válido'); return; }
+  o.paid = Math.min(o.total, o.paid + amount);
+  if (o.paid >= o.total) o.status = 'done';
+  else o.status = 'partial';
+  save();
+  closeModal('modal-cobrar');
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════════════════
+   MARK DONE / DELETE
+═══════════════════════════════════════════════════════ */
+function markDone(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  if (confirm(`¿Marcar el pedido de ${o.client} como entregado?`)) {
+    o.status = 'done';
+    save();
+    renderAll();
+  }
+}
+function deleteOrder(id) {
+  if (confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.')) {
+    state.orders = state.orders.filter(o => o.id !== id);
+    save();
+    renderAll();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CALENDAR EXPORT (.ics)
+═══════════════════════════════════════════════════════ */
+function addToCalendar(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const dateStr = o.delivery.replace(/-/g,'');
+  const nextDay = (() => {
+    const d = new Date(o.delivery+'T00:00:00');
+    d.setDate(d.getDate()+1);
+    return d.toISOString().split('T')[0].replace(/-/g,'');
+  })();
+  const title = `Entrega pauls: ${o.client} – ${o.product} ${o.size}`;
+  const desc  = [
+    `Cliente: ${o.client}`,
+    `Producto: ${o.product} talla ${o.size}`,
+    `Diseño: ${o.design||'sin descripción'}`,
+    `Total: ${fmt(o.total)} | Pagado: ${fmt(o.paid)} | Falta: ${fmt(o.total-o.paid)}`,
+    o.phone ? `Tel: ${o.phone}` : '',
+    o.notes ? `Notas: ${o.notes}` : '',
+  ].filter(Boolean).join('\\n');
+
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//pauls//pedidos//ES',
+    'BEGIN:VEVENT',
+    `UID:${id}-${Date.now()}@pauls`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
+    `DTSTART;VALUE=DATE:${dateStr}`,
+    `DTEND;VALUE=DATE:${nextDay}`,
+    `SUMMARY:${title}`,
+    `DESCRIPTION:${desc}`,
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `entrega-${o.client.replace(/\s+/g,'-').toLowerCase()}.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RECEIPT / PRINT
+═══════════════════════════════════════════════════════ */
+function printReceipt(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const win = window.open('','_blank','width=380,height=600');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'DM Sans',sans-serif;max-width:320px;margin:30px auto;color:#3D3530;font-size:13px}
+    h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:28px;margin-bottom:4px}
+    .sub{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#9B8E87;margin-bottom:24px}
+    .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E8E0D4}
+    .total{font-weight:500;font-size:15px;padding-top:12px;display:flex;justify-content:space-between}
+    .footer{margin-top:24px;text-align:center;font-size:11px;color:#9B8E87;font-style:italic}
+    @media print{button{display:none}}
+  </style></head><body>
+  <h1>pauls<span style="color:#C8867A">.</span></h1>
+  <div class="sub">comprobante de pedido</div>
+  <div class="row"><span>Cliente</span><span><b>${o.client}</b></span></div>
+  <div class="row"><span>Producto</span><span>${o.product} · ${o.size} · ${o.qty||1} pza</span></div>
+  <div class="row"><span>Color</span><span>${o.color||'—'}</span></div>
+  <div class="row"><span>Diseño</span><span style="max-width:180px;text-align:right">${o.design||'—'}</span></div>
+  <div class="row"><span>Entrega</span><span>${fmtDate(o.delivery)}</span></div>
+  ${o.notes?`<div class="row"><span>Notas</span><span style="max-width:180px;text-align:right">${o.notes}</span></div>`:''}
+  <div class="row"><span>Total</span><span>${fmt(o.total)}</span></div>
+  <div class="row"><span>Anticipo</span><span>${fmt(o.paid)}</span></div>
+  <div class="total"><span>Resta pagar</span><span style="color:#C8867A">${fmt(o.total-o.paid)}</span></div>
+  <div class="footer">gracias por tu confianza 🌸<br>pauls handmade</div>
+  <br><button onclick="window.print()">🖨️ imprimir</button>
+  </body></html>`);
+  win.document.close();
+}
+
+/* ═══════════════════════════════════════════════════════
+   INVENTORY
+═══════════════════════════════════════════════════════ */
+function renderInventory() {
+  const needed = {};
+  state.orders.filter(o => getStatus(o) !== 'done').forEach(o => {
+    const key = `${o.product}-${o.size}`;
+    needed[key] = (needed[key]||0) + (parseInt(o.qty)||1);
+  });
+
+  const allKeys = new Set([...Object.keys(state.inventory), ...Object.keys(needed)]);
+  const sorted  = [...allKeys].sort();
+
+  $('inv-list').innerHTML = sorted.length === 0
+    ? emptyMini('Agrega prendas a tu inventario')
+    : sorted.map(key => {
+        const [prod, size] = key.split('-');
+        const item  = state.inventory[key] || { qty: 0, cost: 0 };
+        const have  = item.qty || 0;
+        const need  = needed[key] || 0;
+        const deficit = Math.max(0, need - have);
+        return `<div class="inv-item">
+          <div class="inv-label">
+            <div class="inv-name">${prod} <span style="color:var(--ink-light);font-weight:400">· ${size}</span></div>
+            ${need > 0 ? `<div class="inv-status" style="color:${deficit>0?'#A03030':'var(--sage-dark)'}">${deficit>0?`faltan ${deficit}`:'✓ cubierto'} (pedido: ${need})</div>` : ''}
+            ${item.cost ? `<div class="inv-status">costo: ${fmt(item.cost)}/pza</div>` : ''}
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeInv('${key}',-1)">−</button>
+            <span class="qty-val">${have}</span>
+            <button class="qty-btn" onclick="changeInv('${key}',1)">+</button>
+          </div>
+        </div>`;
+      }).join('');
+
+  // needs to buy
+  const compras = Object.entries(needed)
+    .map(([key,qty]) => { const have=(state.inventory[key]?.qty||0); return { key, qty, have, deficit: qty-have }; })
+    .filter(x => x.deficit > 0)
+    .sort((a,b) => b.deficit - a.deficit);
+
+  $('needs-card').innerHTML = compras.length === 0
+    ? emptyMini('Todo el inventario está cubierto ✓')
+    : `<div class="section-label" style="margin-bottom:12px">lista de compras</div>` +
+      compras.map(c => {
+        const [prod, size] = c.key.split('-');
+        return `<div class="detail-row">
+          <span>${prod} talla ${size}</span>
+          <span class="detail-val" style="color:var(--petal-dark)">${c.deficit} pza${c.deficit!==1?'s':''}</span>
+        </div>`;
+      }).join('');
+
+  // summary by type
+  const byType = {};
+  for (const [key, item] of Object.entries(state.inventory)) {
+    const [prod] = key.split('-');
+    byType[prod] = (byType[prod]||0) + (item.qty||0);
+  }
+  $('inv-summary').innerHTML = Object.keys(byType).length === 0
+    ? emptyMini('Sin datos aún')
+    : Object.entries(byType).map(([t,q]) =>
+        `<div class="detail-row"><span>${t}</span><span class="detail-val">${q} pza${q!==1?'s':''}</span></div>`
+      ).join('');
+}
+
+function changeInv(key, delta) {
+  if (!state.inventory[key]) state.inventory[key] = { qty: 0, cost: 0 };
+  state.inventory[key].qty = Math.max(0, (state.inventory[key].qty||0) + delta);
+  save();
+  renderInventory();
+  renderInventoryAlerts();
+}
+
+function openAddInventory() {
+  invSelectedSize = 'M';
+  $('inv-type').value = '';
+  $('inv-qty').value  = '1';
+  $('inv-cost').value = '';
+  document.querySelectorAll('#inv-size-pills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.size === invSelectedSize);
+  });
+  openModal('modal-inv');
+}
+
+document.querySelectorAll('#inv-size-pills .pill').forEach(p => {
+  p.addEventListener('click', () => {
+    invSelectedSize = p.dataset.size;
+    document.querySelectorAll('#inv-size-pills .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+
+function saveInventoryItem() {
+  const type = $('inv-type').value.trim();
+  if (!type) { alert('Ingresa el tipo de prenda'); return; }
+  const key  = `${type}-${invSelectedSize}`;
+  const qty  = parseInt($('inv-qty').value) || 1;
+  const cost = parseFloat($('inv-cost').value) || 0;
+  if (!state.inventory[key]) state.inventory[key] = { qty: 0, cost: 0 };
+  state.inventory[key].qty  += qty;
+  if (cost) state.inventory[key].cost = cost;
+  save();
+  closeModal('modal-inv');
+  renderInventory();
+  renderInventoryAlerts();
+}
+
+/* ═══════════════════════════════════════════════════════
+   CLIENTS
+═══════════════════════════════════════════════════════ */
+function renderClients() {
+  const data = {};
+  state.orders.forEach(o => {
+    if (!data[o.client]) data[o.client] = { orders: 0, total: 0, pending: 0, phone: o.phone||'' };
+    data[o.client].orders++;
+    data[o.client].total += o.total;
+    data[o.client].pending += Math.max(0, o.total - o.paid);
+    if (o.phone) data[o.client].phone = o.phone;
+  });
+
+  $('clients-list').innerHTML = Object.keys(data).length === 0
+    ? `<div class="empty-state anim-in">
+        <div class="empty-state-icon"><i class="ti ti-users"></i></div>
+        <div class="empty-state-title">sin clientes aún</div>
+        <div class="empty-state-sub">Los clientes aparecen automáticamente cuando agregas pedidos.</div>
+       </div>`
+    : Object.entries(data).sort((a,b)=>b[1].pending-a[1].pending).map(([name, d]) => `
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div class="client-avatar" style="width:44px;height:44px;font-size:18px">${initials(name)}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:500;font-size:14px">${name}</div>
+            <div style="font-size:11px;color:var(--ink-light)">${d.orders} pedido${d.orders!==1?'s':''} · total ${fmt(d.total)}</div>
+            ${d.phone?`<div style="font-size:11px;color:var(--ink-light)">${d.phone}</div>`:''}
+          </div>
+          ${d.pending>0 ? `<div style="text-align:right;flex-shrink:0">
+            <div style="font-size:13px;font-weight:500;color:var(--petal-dark)">${fmt(d.pending)}</div>
+            <div style="font-size:10px;color:var(--ink-light)">por cobrar</div>
+          </div>` : `<span class="badge b-done">al corriente</span>`}
+        </div>
+        ${d.phone ? `<button class="btn btn-sm" onclick="window.open('https://wa.me/52${d.phone.replace(/\D/g,'')}','_blank')">
+          <i class="ti ti-brand-whatsapp" style="color:#25D366"></i> WhatsApp</button>` : ''}
+      </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   CALENDAR TAB
+═══════════════════════════════════════════════════════ */
+function renderCalendarTab() {
+  const items = state.orders
+    .filter(o => getStatus(o) !== 'done')
+    .sort((a,b) => new Date(a.delivery)-new Date(b.delivery));
+
+  $('cal-list').innerHTML = items.length === 0
+    ? emptyMini('No hay entregas pendientes 🎉')
+    : items.map(o => {
+        const dl = new Date(o.delivery+'T00:00:00');
+        const d  = daysUntil(o.delivery);
+        const st = getStatus(o);
+        return `<div class="upcoming-item">
+          <div class="upcoming-date-block">
+            <div class="upcoming-day">${dl.getDate()}</div>
+            <div class="upcoming-month">${dl.toLocaleDateString('es-MX',{month:'short'})}</div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:500">${o.client}</div>
+            <div style="font-size:11px;color:var(--ink-light)">${o.product} ${o.size} · ${o.urgent?'🔴 urgente':''}${d<0?` · retrasado ${Math.abs(d)}d`:d===0?' · hoy':''}</div>
+            <div style="margin-top:4px">${statusBadge(st)}</div>
+          </div>
+          <button class="btn btn-sm" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button>
+        </div>`;
+      }).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════════ */
+$('search-btn').addEventListener('click', () => {
+  $('search-input').value = '';
+  $('search-results').innerHTML = '';
+  openModal('modal-search');
+  setTimeout(() => $('search-input').focus(), 300);
+});
+
+$('search-input').addEventListener('input', () => {
+  const q = $('search-input').value.toLowerCase().trim();
+  if (!q) { $('search-results').innerHTML = ''; return; }
+  const results = state.orders.filter(o =>
+    o.client.toLowerCase().includes(q) ||
+    (o.design||'').toLowerCase().includes(q) ||
+    (o.product||'').toLowerCase().includes(q) ||
+    (o.notes||'').toLowerCase().includes(q)
+  );
+  $('search-results').innerHTML = results.length === 0
+    ? emptyMini('Sin resultados')
+    : results.map(o => `
+      <div class="card" style="margin-bottom:10px;cursor:pointer" onclick="closeModal('modal-search');editOrder(${o.id})">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-weight:500;font-size:14px">${o.client}</div>
+            <div style="font-size:12px;color:var(--ink-light)">${o.product} ${o.size} · ${fmtDateShort(o.delivery)}</div>
+            ${o.design?`<div style="font-size:12px;color:var(--ink-light);font-style:italic;margin-top:2px">"${o.design.slice(0,40)}"</div>`:''}
+          </div>
+          ${statusBadge(getStatus(o))}
+        </div>
+      </div>`).join('');
+});
+
+/* ═══════════════════════════════════════════════════════
+   EXPORT CSV
+═══════════════════════════════════════════════════════ */
+function exportCSV() {
+  if (state.orders.length === 0) { alert('No hay pedidos para exportar'); return; }
+  const headers = ['ID','Cliente','Producto','Talla','Color','Cantidad','Diseño','Total','Pagado','Falta','Entrega','Estado','Notas'];
+  const rows = state.orders.map(o => [
+    o.id, o.client, o.product, o.size, o.color||'', o.qty||1,
+    `"${(o.design||'').replace(/"/g,'""')}"`,
+    o.total, o.paid, o.total-o.paid, o.delivery, getStatus(o),
+    `"${(o.notes||'').replace(/"/g,'""')}"`
+  ].join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob(['\uFEFF'+csv], { type: 'text/csv;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `pauls-pedidos-${todayStr()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER ALL
+═══════════════════════════════════════════════════════ */
+function renderAll() {
+  renderDashboard();
+  if (activeTab === 'orders')    renderOrders();
+  if (activeTab === 'inventory') renderInventory();
+  if (activeTab === 'clients')   renderClients();
+  if (activeTab === 'calendar')  renderCalendarTab();
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+load();
+renderAll();
+// Initial tab render so dashboard always loads correctly
+switchTab('dashboard');
+</script>
+</body>
+</html>
