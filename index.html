@@ -9,809 +9,705 @@
 <title>pauls · pedidos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-
 <style>
-/* ─── TOKENS ─────────────────────────────────────────── */
+/* ═══════════════════════════════════════
+   TOKENS — LIGHT & DARK
+═══════════════════════════════════════ */
 :root {
-  --cream:        #FAF7F2;
-  --cream-dark:   #F2EDE4;
-  --cream-border: #E8E0D4;
+  --bg:           #FAF7F2;
+  --bg2:          #F2EDE4;
+  --bg3:          #EAE3D8;
+  --card:         #FFFFFF;
+  --card2:        #F7F3EE;
+  --border:       #E5DDD4;
+  --border2:      #D4C9BC;
+  --ink:          #2C2420;
+  --ink2:         #6B5E57;
+  --ink3:         #9B8E87;
+  --ink4:         #C4BBB4;
   --petal:        #F5D9D0;
-  --petal-mid:    #EAB8AD;
-  --petal-dark:   #C8867A;
+  --petal2:       #EAB8AD;
+  --petal3:       #C8867A;
+  --petal4:       #A35E54;
   --sage:         #C8D5C0;
-  --sage-dark:    #8FA882;
+  --sage2:        #A3B898;
+  --sage3:        #6A8F61;
   --blush:        #F0D9E5;
-  --blush-dark:   #C9A0B8;
-  --latte:        #C9B49A;
-  --latte-dark:   #8B7355;
-  --ink:          #3D3530;
-  --ink-mid:      #6B5E57;
-  --ink-light:    #9B8E87;
-  --ink-faint:    #C4BBB4;
-  --white:        #FFFFFF;
-  --ff-display:   'Cormorant Garamond', Georgia, serif;
-  --ff-body:      'DM Sans', sans-serif;
-  --radius-sm:    8px;
-  --radius-md:    12px;
-  --radius-lg:    18px;
-  --radius-xl:    24px;
+  --blush2:       #D4A8C3;
+  --latte:        #DDD0BC;
+  --latte2:       #8B7355;
+  --amber:        #F5E6C8;
+  --amber2:       #C8963A;
+  --danger:       #F5C8C8;
+  --danger2:      #C83A3A;
+  --shadow:       rgba(44,36,32,0.08);
+  --shadow2:      rgba(44,36,32,0.15);
+  --ff-d:         'Cormorant Garamond', Georgia, serif;
+  --ff-b:         'DM Sans', sans-serif;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --dur:          0.28s;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-html, body {
-  height: 100%;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--ff-body);
-  font-size: 15px;
-  line-height: 1.5;
-  overscroll-behavior: none;
-}
-
-/* ─── LAYOUT ─────────────────────────────────────────── */
-.app {
-  width: 100%;
-  max-width: 100%;
-  min-height: 100vh;
-  position: relative;
-  margin: 0 auto;
-}
-/* ─── HEADER ─────────────────────────────────────────── */
-.header {
-  background: var(--cream);
-  border-bottom: 1px solid var(--cream-border);
-  padding: 18px 20px 14px;
-  position: sticky; top: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.header-brand {
-  font-family: var(--ff-display);
-  font-size: 26px;
-  font-weight: 300;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  font-style: italic;
-}
-.header-brand span { color: var(--petal-dark); font-style: normal; }
-.header-sub { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-top: -2px; }
-.header-actions { display: flex; gap: 6px; }
-.icon-btn {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--cream-border);
-  background: var(--white);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; color: var(--ink-mid);
-  font-size: 17px; transition: all 0.15s;
-  position: relative;
-}
-.icon-btn:hover { background: var(--cream-dark); }
-.notif-dot {
-  width: 7px; height: 7px; background: var(--petal-dark);
-  border-radius: 50%; position: absolute; top: 5px; right: 5px;
-  border: 1.5px solid var(--white);
-}
-
-/* ─── NAV TABS ───────────────────────────────────────── */
-.nav {
-  display: flex;
-  background: var(--cream);
-  border-bottom: 1px solid var(--cream-border);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.nav::-webkit-scrollbar { display: none; }
-.nav-btn {
-  flex: 1; min-width: 64px;
-  padding: 10px 6px 8px;
-  border: none; background: none;
-  cursor: pointer;
-  font-family: var(--ff-body);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-light);
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
-}
-.nav-btn i { font-size: 19px; }
-.nav-btn.active { color: var(--petal-dark); border-bottom-color: var(--petal-dark); font-weight: 500; }
-
-/* ─── MAIN CONTENT ───────────────────────────────────── */
-.tab-content { padding: 20px; padding-bottom: 100px; }
-
-/* ─── TYPOGRAPHY ─────────────────────────────────────── */
-.section-label {
-  font-size: 10px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--ink-light);
-  margin-bottom: 12px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.display-title {
-  font-family: var(--ff-display);
-  font-size: 28px; font-weight: 300; font-style: italic;
-  color: var(--ink); line-height: 1.1; margin-bottom: 20px;
-}
-
-/* ─── CARDS ──────────────────────────────────────────── */
-.card {
-  background: var(--white);
-  border: 1px solid var(--cream-border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  margin-bottom: 12px;
-}
-.card-soft {
-  background: var(--cream-dark);
-  border: 1px solid var(--cream-border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  margin-bottom: 12px;
-}
-
-/* ─── METRICS ────────────────────────────────────────── */
-.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-.metric {
-  background: var(--white);
-  border: 1px solid var(--cream-border);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-}
-.metric-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 6px; }
-.metric-value { font-family: var(--ff-display); font-size: 24px; font-weight: 400; line-height: 1; }
-.metric-sub { font-size: 11px; color: var(--ink-light); margin-top: 4px; }
-.mv-petal { color: var(--petal-dark); }
-.mv-sage { color: var(--sage-dark); }
-.mv-latte { color: var(--latte-dark); }
-.mv-blush { color: var(--blush-dark); }
-
-/* ─── BADGES ─────────────────────────────────────────── */
-.badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 10px; letter-spacing: 0.05em;
-  padding: 3px 10px; border-radius: 20px; font-weight: 500;
-}
-.b-pending  { background: #FFF0ED; color: #B05A4A; }
-.b-partial  { background: #EDF4FF; color: #3A6BA8; }
-.b-done     { background: #EDF7ED; color: #3A7A3A; }
-.b-late     { background: #FFF0F0; color: #A03030; }
-.b-petal    { background: var(--petal); color: var(--petal-dark); }
-.b-sage     { background: var(--sage); color: var(--sage-dark); }
-
-/* ─── BUTTONS ────────────────────────────────────────── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 18px; border-radius: 30px;
-  border: 1px solid var(--cream-border);
-  background: var(--white); color: var(--ink-mid);
-  font-family: var(--ff-body); font-size: 13px;
-  cursor: pointer; transition: all 0.15s; white-space: nowrap;
-}
-.btn:hover { background: var(--cream-dark); }
-.btn-primary {
-  background: var(--petal-dark); color: var(--white);
-  border-color: var(--petal-dark);
-}
-.btn-primary:hover { background: #B8766A; border-color: #B8766A; }
-.btn-sage { background: var(--sage); color: var(--sage-dark); border-color: var(--sage); }
-.btn-sage:hover { background: #B8C9B0; }
-.btn-sm { padding: 7px 14px; font-size: 12px; }
-.btn-full { width: 100%; }
-.btn-icon { padding: 8px; border-radius: 50%; width: 34px; height: 34px; }
-.btn-ghost { border-color: transparent; background: transparent; }
-.btn-ghost:hover { background: var(--cream-dark); }
-.btn-danger { color: #A03030; border-color: #F7C1C1; }
-.btn-danger:hover { background: #FFF0F0; }
-
-/* ─── FORMS ──────────────────────────────────────────── */
-.form-group { margin-bottom: 16px; }
-.form-label {
-  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--ink-light); margin-bottom: 7px; display: block;
-}
-.form-input {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--cream-border);
-  border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--ink);
-  font-family: var(--ff-body);
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.15s;
-  -webkit-appearance: none;
-}
-.form-input:focus { border-color: var(--petal-mid); box-shadow: 0 0 0 3px rgba(234,184,173,0.2); }
-textarea.form-input { resize: none; min-height: 72px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-/* ─── SIZE / TYPE PILLS ──────────────────────────────── */
-.pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
-.pill {
-  padding: 6px 14px; border-radius: 20px;
-  font-size: 12px; border: 1px solid var(--cream-border);
-  background: var(--cream); color: var(--ink-mid);
-  cursor: pointer; transition: all 0.15s;
-}
-.pill:hover { border-color: var(--petal-mid); }
-.pill.active { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); font-weight: 500; }
-.pill.active-sage { background: var(--sage); border-color: var(--sage-dark); color: var(--sage-dark); font-weight: 500; }
-
-/* ─── ORDER CARD ─────────────────────────────────────── */
-.order-card {
-  background: var(--white);
-  border: 1px solid var(--cream-border);
-  border-radius: var(--radius-lg);
-  margin-bottom: 12px;
-  overflow: hidden;
-  transition: box-shadow 0.2s;
-}
-.order-card:hover { box-shadow: 0 4px 20px rgba(61,53,48,0.06); }
-.order-card-header { padding: 14px 16px 10px; display: flex; align-items: flex-start; gap: 10px; }
-.client-avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: var(--petal); border: 1px solid var(--petal-mid);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--ff-display); font-size: 16px; font-style: italic;
-  color: var(--petal-dark); flex-shrink: 0;
-}
-.order-meta { flex: 1; min-width: 0; }
-.order-client-name { font-weight: 500; font-size: 14px; }
-.order-product-line { font-size: 12px; color: var(--ink-light); margin-top: 1px; }
-.order-design-note {
-  margin: 0 16px 10px;
-  padding: 8px 12px;
-  background: var(--cream-dark);
-  border-radius: var(--radius-sm);
-  border-left: 2px solid var(--petal-mid);
-  font-size: 12px; color: var(--ink-mid);
-  font-style: italic;
-}
-.order-detail-grid { padding: 0 16px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.od-item { }
-.od-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
-.od-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
-.order-progress { padding: 0 16px 10px; }
-.progress-track { height: 4px; background: var(--cream-dark); border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s; background: var(--sage-dark); }
-.progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-light); margin-top: 4px; }
-.order-actions {
-  display: flex; gap: 6px; padding: 10px 14px;
-  border-top: 1px solid var(--cream-border);
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-}
-.order-actions::-webkit-scrollbar { display: none; }
-
-/* ─── UPCOMING LIST ──────────────────────────────────── */
-.upcoming-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--cream-border); }
-.upcoming-item:last-child { border-bottom: none; }
-.upcoming-date-block { text-align: center; min-width: 44px; }
-.upcoming-day { font-family: var(--ff-display); font-size: 26px; font-weight: 400; line-height: 1; color: var(--ink); }
-.upcoming-month { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
-.urgency-indicator { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.u-red    { background: #E06060; }
-.u-amber  { background: #E0A060; }
-.u-green  { background: var(--sage-dark); }
-
-/* ─── INVENTORY ──────────────────────────────────────── */
-.inv-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cream-border); }
-.inv-item:last-child { border-bottom: none; }
-.inv-label { flex: 1; }
-.inv-name { font-size: 13px; font-weight: 500; }
-.inv-status { font-size: 11px; color: var(--ink-light); margin-top: 1px; }
-.qty-controls { display: flex; align-items: center; gap: 10px; }
-.qty-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--cream-border); background: var(--cream); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: var(--ink-mid); transition: all 0.1s; line-height: 1; }
-.qty-btn:hover { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); }
-.qty-val { font-family: var(--ff-display); font-size: 20px; min-width: 28px; text-align: center; }
-
-/* ─── ALERTS ─────────────────────────────────────────── */
-.alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 10px; }
-.alert i { flex-shrink: 0; margin-top: 1px; font-size: 16px; }
-.alert-warn { background: #FFF8ED; border: 1px solid #F0D090; color: #8A6010; }
-.alert-ok   { background: #EDF7ED; border: 1px solid #C0E0C0; color: #3A7A3A; }
-.alert-pink { background: var(--petal); border: 1px solid var(--petal-mid); color: var(--petal-dark); }
-
-/* ─── EMPTY STATE ────────────────────────────────────── */
-.empty-state { text-align: center; padding: 48px 24px; }
-.empty-state-icon { font-size: 44px; color: var(--ink-faint); margin-bottom: 12px; }
-.empty-state-title { font-family: var(--ff-display); font-size: 22px; font-style: italic; color: var(--ink-mid); margin-bottom: 8px; }
-.empty-state-sub { font-size: 13px; color: var(--ink-light); line-height: 1.6; }
-
-/* ─── FAB ────────────────────────────────────────────── */
-.fab {
-  position: fixed; bottom: 90px; right: 20px;
-  width: 54px; height: 54px; border-radius: 50%;
-  background: var(--petal-dark); color: var(--white);
-  border: none; cursor: pointer; font-size: 24px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 20px rgba(200,134,122,0.4);
-  z-index: 80; transition: all 0.2s;
-}
-.fab:hover { transform: scale(1.05); background: #B8766A; }
-.fab:active { transform: scale(0.97); }
-
-/* ─── BOTTOM NAV ─────────────────────────────────────── */
-.bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  max-width: 480px; margin: 0 auto;
-  background: var(--white);
-  border-top: 1px solid var(--cream-border);
-  display: flex; z-index: 90;
-}
-.bottom-nav .nav-btn { font-size: 9px; padding: 10px 4px 12px; }
-
-/* ─── MODAL ──────────────────────────────────────────── */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(61,53,48,0.3);
-  backdrop-filter: blur(4px);
-  z-index: 200;
-  display: flex; align-items: flex-end; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity 0.25s;
-}
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--cream);
-  border-radius: 24px 24px 0 0;
-  width: 100%; max-width: 480px;
-  max-height: 92vh; overflow-y: auto;
-  padding: 12px 22px 40px;
-  transform: translateY(30px); transition: transform 0.3s ease;
-}
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal-handle { width: 36px; height: 4px; background: var(--ink-faint); border-radius: 2px; margin: 8px auto 20px; }
-.modal-title { font-family: var(--ff-display); font-size: 22px; font-style: italic; font-weight: 300; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
-
-/* ─── PAYMENT SPLIT UI ───────────────────────────────── */
-.payment-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.payment-box { border: 1.5px solid var(--cream-border); border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer; transition: all 0.15s; }
-.payment-box.selected { border-color: var(--petal-mid); background: var(--petal); }
-.payment-box-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
-.payment-box-val { font-family: var(--ff-display); font-size: 20px; font-weight: 400; }
-
-/* ─── FILTER CHIPS ───────────────────────────────────── */
-.filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; }
-.filter-row::-webkit-scrollbar { display: none; }
-.filter-chip { padding: 7px 16px; border-radius: 20px; font-size: 12px; border: 1px solid var(--cream-border); background: var(--white); color: var(--ink-mid); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
-.filter-chip.active { background: var(--petal); border-color: var(--petal-mid); color: var(--petal-dark); font-weight: 500; }
-
-/* ─── DETAIL ROW ─────────────────────────────────────── */
-.detail-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--cream-border); font-size: 13px; }
-.detail-row:last-child { border-bottom: none; }
-.detail-label { color: var(--ink-light); }
-.detail-val { font-weight: 500; }
-
-/* ─── CALENDAR INFO ──────────────────────────────────── */
-.cal-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--cream-border); }
-.cal-step:last-child { border-bottom: none; }
-.cal-num { width: 28px; height: 28px; border-radius: 50%; background: var(--petal); color: var(--petal-dark); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.cal-step-body { flex: 1; }
-.cal-step-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
-.cal-step-desc { font-size: 12px; color: var(--ink-light); line-height: 1.5; }
-
-/* ─── QUICK ADD STRIP ────────────────────────────────── */
-.quick-strip { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
-.quick-strip::-webkit-scrollbar { display: none; }
-.quick-card { flex-shrink: 0; background: var(--white); border: 1px solid var(--cream-border); border-radius: var(--radius-md); padding: 12px 16px; cursor: pointer; text-align: center; min-width: 90px; transition: all 0.15s; }
-.quick-card:hover { border-color: var(--petal-mid); background: var(--petal); }
-.quick-card i { font-size: 22px; color: var(--ink-light); display: block; margin-bottom: 4px; }
-.quick-card:hover i { color: var(--petal-dark); }
-.quick-card span { font-size: 11px; color: var(--ink-mid); }
-
-/* ─── TAGS INPUT ─────────────────────────────────────── */
-.tag-input-wrap { border: 1px solid var(--cream-border); border-radius: var(--radius-md); padding: 8px 12px; background: var(--white); cursor: text; min-height: 46px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.tag-input-wrap:focus-within { border-color: var(--petal-mid); box-shadow: 0 0 0 3px rgba(234,184,173,0.2); }
-.tag-bubble { background: var(--petal); color: var(--petal-dark); border-radius: 20px; padding: 3px 10px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
-.tag-bubble button { border: none; background: none; cursor: pointer; color: var(--petal-dark); font-size: 14px; line-height: 1; padding: 0; }
-
-/* ─── PRINT / RECEIPT ────────────────────────────────── */
-.receipt-preview { border: 1px dashed var(--cream-border); border-radius: var(--radius-md); padding: 16px; background: var(--cream-dark); font-family: var(--ff-body); font-size: 12px; }
-
-/* animations */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.anim-in { animation: fadeUp 0.25s ease both; }
-/* ═══════════════════════════════════════
-   IPAD / TABLET RESPONSIVE
-═══════════════════════════════════════ */
-
-@media (min-width: 768px) {
-
-  .app {
-    max-width: 100%;
-    padding-bottom: 90px;
-  }
-
-  .tab-content {
-    padding: 28px;
-  }
-
-  .display-title {
-    font-size: 42px;
-  }
-
-  .metric-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .metric {
-    padding: 18px;
-  }
-
-  .metric-value {
-    font-size: 32px;
-  }
-
-  .quick-strip {
-    gap: 14px;
-  }
-
-  .quick-card {
-    min-width: 140px;
-    padding: 18px;
-  }
-
-  .order-detail-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .form-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .card,
-  .card-soft,
-  .order-card {
-    border-radius: 22px;
-  }
-
-  .bottom-nav {
-    max-width: 100%;
-    left: 0;
-    right: 0;
-  }
-
-  .nav {
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .nav-btn {
-    max-width: 140px;
-  }
-
-  .modal {
-    max-width: 720px;
-    border-radius: 28px;
-    margin-bottom: 20px;
-  }
-
-  .fab {
-    right: 30px;
-    bottom: 100px;
-  }
+body.dark {
+  --bg:    #141110;
+  --bg2:   #1C1917;
+  --bg3:   #242120;
+  --card:  #1F1D1B;
+  --card2: #272422;
+  --border:#322E2B;
+  --border2:#413C38;
+  --ink:   #F0EAE4;
+  --ink2:  #C4B8B0;
+  --ink3:  #8A7E78;
+  --ink4:  #554E4A;
+  --petal: #3D1F1A;
+  --petal2:#6B3028;
+  --petal3:#D4897E;
+  --petal4:#F0A898;
+  --sage:  #1A2818;
+  --sage2: #2E4A2A;
+  --sage3: #7AB870;
+  --blush: #2D1828;
+  --blush2:#9B6085;
+  --latte: #2A2218;
+  --latte2:#C4A070;
+  --amber: #2A2010;
+  --amber2:#D4A848;
+  --danger:#2A1010;
+  --danger2:#E05050;
+  --shadow:rgba(0,0,0,0.3);
+  --shadow2:rgba(0,0,0,0.5);
 }
 
 /* ═══════════════════════════════════════
-   IPAD HORIZONTAL
+   RESET & BASE
 ═══════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--ff-b);font-size:15px;line-height:1.5;overscroll-behavior:none;transition:background var(--dur),color var(--dur)}
+input,select,textarea,button{font-family:var(--ff-b)}
 
-@media (min-width: 1024px) and (orientation: landscape) {
+/* ═══════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════ */
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
 
-  .tab-content {
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  #tab-dashboard {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  #tab-dashboard .display-title,
-  #tab-dashboard .metric-grid,
-  #tab-dashboard .quick-strip {
-    grid-column: 1 / -1;
-  }
-
-  .metric-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .order-card {
-    transition: transform 0.2s ease;
-  }
-
-  .order-card:hover {
-    transform: translateY(-2px);
-  }
-
-  #orders-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-
-  #clients-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  #inv-list-wrap,
-  #needs-card,
-  #inv-summary {
-    max-width: 1000px;
-    margin: 0 auto 20px;
-  }
-
-  .header {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.header{
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:16px 18px 12px;position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background var(--dur),border-color var(--dur);
+  backdrop-filter:blur(12px);
 }
-@media (max-width: 360px) { .form-row { grid-template-columns: 1fr; } }
+.brand{font-family:var(--ff-d);font-size:26px;font-weight:300;font-style:italic;letter-spacing:0.06em;color:var(--ink)}
+.brand em{color:var(--petal3);font-style:normal}
+.brand-sub{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink3);margin-top:-2px}
+.header-right{display:flex;gap:6px;align-items:center}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);background:var(--card);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--ink2);font-size:17px;
+  transition:all var(--dur);position:relative;
+}
+.icon-btn:hover{background:var(--bg2);transform:scale(1.05)}
+.icon-btn:active{transform:scale(0.95)}
+.notif-dot{width:7px;height:7px;background:var(--petal3);border-radius:50%;position:absolute;top:5px;right:5px;border:1.5px solid var(--card)}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+.nav{display:flex;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;transition:background var(--dur)}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{
+  flex:1;min-width:60px;padding:10px 4px 8px;
+  border:none;background:none;cursor:pointer;
+  font-family:var(--ff-b);font-size:9.5px;letter-spacing:0.05em;text-transform:uppercase;
+  color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:4px;
+  border-bottom:2px solid transparent;transition:all var(--dur);
+}
+.nav-btn i{font-size:20px}
+.nav-btn.active{color:var(--petal3);border-bottom-color:var(--petal3);font-weight:500}
+
+/* ═══════════════════════════════════════
+   TABS ANIMATION
+═══════════════════════════════════════ */
+.tab{display:none;padding:20px 18px 100px;animation:tabIn var(--dur) var(--ease-out) both}
+.tab.active{display:block}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════ */
+.display{font-family:var(--ff-d);font-size:30px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.1;margin-bottom:20px}
+.sec-label{font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+
+/* ═══════════════════════════════════════
+   CARDS
+═══════════════════════════════════════ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:12px;transition:background var(--dur),border-color var(--dur),box-shadow var(--dur)}
+.card:hover{box-shadow:0 4px 20px var(--shadow)}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px;transition:background var(--dur)}
+
+/* ═══════════════════════════════════════
+   METRICS
+═══════════════════════════════════════ */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;transition:all var(--dur);animation:fadeUp var(--dur) var(--ease-out) both}
+.metric:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+.metric-label{font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.metric-value{font-family:var(--ff-d);font-size:26px;font-weight:400;line-height:1}
+.metric-sub{font-size:11px;color:var(--ink3);margin-top:4px}
+.mv-petal{color:var(--petal3)} .mv-sage{color:var(--sage3)} .mv-latte{color:var(--latte2)} .mv-blush{color:var(--blush2)}
+
+/* ═══════════════════════════════════════
+   BADGES
+═══════════════════════════════════════ */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:0.04em;padding:3px 10px;border-radius:20px;font-weight:500;white-space:nowrap}
+.b-pending{background:var(--amber);color:var(--amber2)}
+.b-partial{background:var(--blush);color:var(--blush2)}
+.b-done{background:var(--sage);color:var(--sage3)}
+.b-late{background:var(--danger);color:var(--danger2)}
+.b-urgent{background:var(--petal);color:var(--petal3)}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--ink2);font-family:var(--ff-b);font-size:13px;cursor:pointer;transition:all var(--dur);white-space:nowrap}
+.btn:hover{background:var(--bg2);transform:translateY(-1px);box-shadow:0 4px 12px var(--shadow)}
+.btn:active{transform:translateY(0) scale(0.98)}
+.btn-primary{background:var(--petal3);color:#fff;border-color:var(--petal3)}
+.btn-primary:hover{background:var(--petal4);border-color:var(--petal4)}
+.btn-sage{background:var(--sage);color:var(--sage3);border-color:var(--sage)}
+.btn-sage:hover{background:var(--sage2);color:#fff}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-xs{padding:5px 10px;font-size:11px}
+.btn-full{width:100%}
+.btn-icon{padding:8px;border-radius:50%;width:34px;height:34px}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-danger{color:var(--danger2);border-color:var(--danger)}
+.btn-danger:hover{background:var(--danger)}
+
+/* ═══════════════════════════════════════
+   FORMS
+═══════════════════════════════════════ */
+.form-group{margin-bottom:16px}
+.form-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px;display:block}
+.form-input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--card);color:var(--ink);font-family:var(--ff-b);font-size:14px;outline:none;transition:all var(--dur);-webkit-appearance:none}
+.form-input:focus{border-color:var(--petal2);box-shadow:0 0 0 3px rgba(200,134,122,0.15)}
+textarea.form-input{resize:none;min-height:68px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ═══════════════════════════════════════
+   PILLS
+═══════════════════════════════════════ */
+.pill-group{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:var(--bg2);color:var(--ink2);cursor:pointer;transition:all var(--dur)}
+.pill:hover{border-color:var(--petal2)}
+.pill.active{background:var(--petal);border-color:var(--petal2);color:var(--petal3);font-weight:500}
+
+/* ═══════════════════════════════════════
+   ITEM BLOCK (inside order)
+═══════════════════════════════════════ */
+.item-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:10px;position:relative;animation:fadeUp .2s var(--ease-spring) both}
+.item-block-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.item-num{font-family:var(--ff-d);font-size:16px;font-style:italic;color:var(--petal3)}
+.img-preview-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.img-thumb{width:60px;height:60px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--border);cursor:pointer;transition:transform var(--dur)}
+.img-thumb:hover{transform:scale(1.05)}
+.img-upload-btn{width:60px;height:60px;border:1.5px dashed var(--border2);border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);font-size:10px;gap:2px;transition:all var(--dur)}
+.img-upload-btn:hover{border-color:var(--petal2);color:var(--petal3);background:var(--petal)}
+.img-upload-btn i{font-size:20px}
+
+/* ═══════════════════════════════════════
+   ORDER CARD
+═══════════════════════════════════════ */
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;overflow:hidden;transition:all var(--dur);animation:fadeUp .25s var(--ease-out) both}
+.order-card:hover{box-shadow:0 6px 24px var(--shadow);transform:translateY(-1px)}
+.order-card.urgent{border-left:3px solid var(--petal3)}
+.oc-header{padding:14px 16px 10px;display:flex;align-items:flex-start;gap:10px}
+.client-av{width:42px;height:42px;border-radius:50%;background:var(--petal);border:1px solid var(--petal2);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-size:17px;font-style:italic;color:var(--petal3);flex-shrink:0;transition:all var(--dur)}
+.oc-meta{flex:1;min-width:0}
+.oc-name{font-weight:500;font-size:14px}
+.oc-sub{font-size:12px;color:var(--ink3);margin-top:1px}
+.oc-items{padding:0 16px 10px}
+.oc-item-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.oc-item-row:last-child{border-bottom:none}
+.oc-item-img{width:36px;height:36px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--border);flex-shrink:0}
+.oc-item-img-ph{width:36px;height:36px;border-radius:var(--r-sm);background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink4);font-size:14px;flex-shrink:0}
+.oc-item-info{flex:1;min-width:0}
+.oc-item-name{font-size:13px;font-weight:500}
+.oc-item-detail{font-size:11px;color:var(--ink3)}
+.oc-item-design{font-size:11px;color:var(--ink2);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-financials{padding:0 16px 8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.oc-fin-item .od-label{font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink4)}
+.oc-fin-item .od-val{font-size:13px;font-weight:500;margin-top:2px}
+.oc-progress{padding:0 16px 10px}
+.progress-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .5s var(--ease-out)}
+.progress-info{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:4px}
+.oc-actions{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.oc-actions::-webkit-scrollbar{display:none}
+
+/* ═══════════════════════════════════════
+   FILTER ROW
+═══════════════════════════════════════ */
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-chip{padding:7px 16px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap;transition:all var(--dur)}
+.filter-chip.active{background:var(--petal);border-color:var(--petal2);color:var(--petal3);font-weight:500}
+
+/* ═══════════════════════════════════════
+   UPCOMING / LIST ROWS
+═══════════════════════════════════════ */
+.row-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.row-item:last-child{border-bottom:none}
+.date-block{text-align:center;min-width:44px}
+.date-day{font-family:var(--ff-d);font-size:26px;font-weight:400;line-height:1;color:var(--ink)}
+.date-mon{font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3)}
+.urgency-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.u-red{background:#E06060} .u-amber{background:#D4A840} .u-green{background:var(--sage3)}
+
+/* ═══════════════════════════════════════
+   CALENDAR
+═══════════════════════════════════════ */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-month{font-family:var(--ff-d);font-size:22px;font-style:italic;font-weight:300}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:16px}
+.cal-dow{text-align:center;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);padding:6px 0}
+.cal-day{
+  aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:var(--r-sm);cursor:pointer;position:relative;
+  font-size:13px;transition:all var(--dur);
+}
+.cal-day:hover{background:var(--bg2)}
+.cal-day.today{background:var(--petal);color:var(--petal3);font-weight:500}
+.cal-day.other-month{color:var(--ink4)}
+.cal-day.selected{background:var(--petal3);color:#fff}
+.cal-dots{display:flex;gap:2px;position:absolute;bottom:3px}
+.cal-dot{width:4px;height:4px;border-radius:50%}
+.cal-day-orders{margin-bottom:16px}
+.cal-order-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cal-order-row:last-child{border-bottom:none}
+
+/* ═══════════════════════════════════════
+   INVENTORY
+═══════════════════════════════════════ */
+.inv-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.inv-item:last-child{border-bottom:none}
+.inv-label{flex:1}
+.inv-name{font-size:13px;font-weight:500}
+.inv-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+.qty-controls{display:flex;align-items:center;gap:10px}
+.qty-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--card2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:all var(--dur);line-height:1}
+.qty-btn:hover{background:var(--petal);border-color:var(--petal2);color:var(--petal3)}
+.qty-val{font-family:var(--ff-d);font-size:20px;min-width:28px;text-align:center}
+
+/* ═══════════════════════════════════════
+   FINANCIALS / CHARTS
+═══════════════════════════════════════ */
+.fin-period-row{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.fin-period-row::-webkit-scrollbar{display:none}
+.period-chip{padding:7px 16px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap;transition:all var(--dur)}
+.period-chip.active{background:var(--petal3);color:#fff;border-color:var(--petal3)}
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:14px}
+.chart-title{font-family:var(--ff-d);font-size:16px;font-style:italic;color:var(--ink);margin-bottom:14px}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:100px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--petal2);transition:height .5s var(--ease-out);min-height:4px;position:relative;cursor:pointer}
+.bar:hover{background:var(--petal3)}
+.bar-label{font-size:9px;color:var(--ink3);text-align:center;white-space:nowrap}
+.fin-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.fin-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.fin-stat-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.fin-stat-val{font-family:var(--ff-d);font-size:22px;font-weight:400}
+.transaction-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.transaction-row:last-child{border-bottom:none}
+
+/* ═══════════════════════════════════════
+   ALERTS
+═══════════════════════════════════════ */
+.alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r-md);font-size:13px;margin-bottom:10px;animation:fadeUp .2s var(--ease-out) both}
+.alert i{flex-shrink:0;margin-top:1px;font-size:16px}
+.alert-warn{background:var(--amber);border:1px solid var(--amber2);color:var(--amber2)}
+.alert-ok{background:var(--sage);border:1px solid var(--sage2);color:var(--sage3)}
+.alert-pink{background:var(--petal);border:1px solid var(--petal2);color:var(--petal3)}
+
+/* ═══════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════ */
+.empty-state{text-align:center;padding:48px 24px;animation:fadeUp .3s var(--ease-out) both}
+.empty-icon{font-size:48px;color:var(--ink4);margin-bottom:12px}
+.empty-title{font-family:var(--ff-d);font-size:24px;font-style:italic;color:var(--ink2);margin-bottom:8px}
+.empty-sub{font-size:13px;color:var(--ink3);line-height:1.6}
+
+/* ═══════════════════════════════════════
+   FAB
+═══════════════════════════════════════ */
+.fab{
+  position:fixed;bottom:90px;right:18px;
+  width:54px;height:54px;border-radius:50%;
+  background:var(--petal3);color:#fff;border:none;cursor:pointer;font-size:24px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(200,134,122,0.45);
+  z-index:80;transition:all var(--dur);
+}
+.fab:hover{transform:scale(1.08) rotate(5deg);box-shadow:0 8px 28px rgba(200,134,122,0.55)}
+.fab:active{transform:scale(0.95)}
+
+/* ═══════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════ */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:90;transition:background var(--dur)}
+.bottom-nav .nav-btn{font-size:9px;padding:10px 4px 12px}
+
+/* ═══════════════════════════════════════
+   MODAL
+═══════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,17,16,0.45);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg);border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:10px 20px 44px;transform:translateY(40px);transition:transform .32s var(--ease-spring)}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:10px auto 18px}
+.modal-title{font-family:var(--ff-d);font-size:22px;font-style:italic;font-weight:300;margin-bottom:18px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+
+/* ═══════════════════════════════════════
+   IMAGE LIGHTBOX
+═══════════════════════════════════════ */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:400;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img{max-width:90%;max-height:85vh;border-radius:var(--r-md);object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.lightbox-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.lightbox-close:hover{background:rgba(255,255,255,0.35)}
+
+/* ═══════════════════════════════════════
+   DETAIL ROW
+═══════════════════════════════════════ */
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.detail-row:last-child{border-bottom:none}
+.d-label{color:var(--ink3)}
+.d-val{font-weight:500}
+
+/* ═══════════════════════════════════════
+   QUICK STRIP
+═══════════════════════════════════════ */
+.quick-strip{display:flex;gap:10px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.quick-strip::-webkit-scrollbar{display:none}
+.quick-card{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 16px;cursor:pointer;text-align:center;min-width:84px;transition:all var(--dur)}
+.quick-card:hover{border-color:var(--petal2);background:var(--petal);transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.quick-card:hover i,.quick-card:hover span{color:var(--petal3)}
+.quick-card i{font-size:22px;color:var(--ink3);display:block;margin-bottom:4px;transition:color var(--dur)}
+.quick-card span{font-size:11px;color:var(--ink2);transition:color var(--dur)}
+
+/* ═══════════════════════════════════════
+   SKELETON
+═══════════════════════════════════════ */
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton{background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:var(--r-sm)}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spring{0%{transform:scale(0.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.anim-in{animation:fadeUp var(--dur) var(--ease-out) both}
+.spring-in{animation:spring .4s var(--ease-spring) both}
+
+/* stagger children */
+.stagger > *:nth-child(1){animation-delay:.04s}
+.stagger > *:nth-child(2){animation-delay:.08s}
+.stagger > *:nth-child(3){animation-delay:.12s}
+.stagger > *:nth-child(4){animation-delay:.16s}
+.stagger > *:nth-child(5){animation-delay:.20s}
+
+@media(max-width:360px){.form-row{grid-template-columns:1fr}}
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+.settings-section{margin-bottom:24px}
+.settings-title{font-family:var(--ff-d);font-size:18px;font-style:italic;font-weight:300;color:var(--ink);margin-bottom:12px}
+.settings-row{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:10px;cursor:pointer;transition:all var(--dur)}
+.settings-row:hover{background:var(--bg2);transform:translateX(2px)}
+.settings-row-icon{width:40px;height:40px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sri-green{background:var(--sage);color:var(--sage3)}
+.sri-petal{background:var(--petal);color:var(--petal3)}
+.sri-amber{background:var(--amber);color:var(--amber2)}
+.sri-danger{background:var(--danger);color:var(--danger2)}
+.sri-latte{background:var(--latte);color:var(--latte2)}
+.settings-row-body{flex:1;min-width:0}
+.settings-row-title{font-size:14px;font-weight:500;margin-bottom:2px}
+.settings-row-sub{font-size:12px;color:var(--ink3)}
+.settings-row-right{color:var(--ink4);font-size:18px;flex-shrink:0}
+.settings-divider{height:1px;background:var(--border);margin:20px 0}
+.backup-info{background:var(--petal);border:1px solid var(--petal2);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px}
+.backup-info-title{font-size:13px;font-weight:500;color:var(--petal3);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.backup-info-text{font-size:12px;color:var(--petal4);line-height:1.6}
+.last-backup{font-size:11px;color:var(--ink3);text-align:center;margin-top:8px}
+.danger-zone{background:var(--danger);border:1px solid var(--danger2);border-radius:var(--r-md);padding:16px;margin-top:8px}
+.danger-zone-title{font-size:12px;font-weight:500;color:var(--danger2);margin-bottom:10px;letter-spacing:0.05em;text-transform:uppercase}
+/* toggle switch */
+.toggle-wrap{display:flex;align-items:center;gap:10px}
+.toggle{position:relative;width:44px;height:26px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border2);border-radius:13px;cursor:pointer;transition:.3s}
+.toggle-slider:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s}
+input:checked+.toggle-slider{background:var(--petal3)}
+input:checked+.toggle-slider:before{transform:translateX(18px)}
 </style>
 </head>
-
 <body>
 <div class="app" id="app">
 
-  <!-- ── HEADER ── -->
+  <!-- HEADER -->
   <header class="header">
     <div>
-      <div class="header-brand">pauls<span>.</span></div>
-      <div class="header-sub">gestión de pedidos</div>
+      <div class="brand">pauls<em>.</em></div>
+      <div class="brand-sub">gestión de pedidos</div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="search-btn" title="buscar"><i class="ti ti-search"></i></button>
-      <button class="icon-btn" id="notif-btn" title="alertas">
+    <div class="header-right">
+      <button class="icon-btn" id="search-btn"><i class="ti ti-search"></i></button>
+      <button class="icon-btn" id="theme-btn" title="cambiar tema"><i class="ti ti-moon"></i></button>
+      <button class="icon-btn" id="notif-btn">
         <i class="ti ti-bell"></i>
         <span class="notif-dot" id="notif-dot" style="display:none"></span>
       </button>
     </div>
   </header>
 
-  <!-- ── TOP NAV ── -->
-  <nav class="nav" id="top-nav">
+  <!-- TOP NAV -->
+  <nav class="nav">
     <button class="nav-btn active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Inicio</button>
     <button class="nav-btn" data-tab="orders"><i class="ti ti-clipboard-list"></i>Pedidos</button>
     <button class="nav-btn" data-tab="inventory"><i class="ti ti-shirt"></i>Prendas</button>
+    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar"></i>Agenda</button>
+    <button class="nav-btn" data-tab="financials"><i class="ti ti-chart-bar"></i>Finanzas</button>
     <button class="nav-btn" data-tab="clients"><i class="ti ti-users"></i>Clientes</button>
-    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar-event"></i>Agenda</button>
+    <button class="nav-btn" data-tab="settings"><i class="ti ti-settings"></i>Ajustes</button>
   </nav>
 
-  <!-- ══════════════════════════════════════════════════
-       TAB: DASHBOARD
-  ═══════════════════════════════════════════════════ -->
-  <div id="tab-dashboard" class="tab-content">
-
-    <div class="display-title">hola, buenas tardes 🌸</div>
-
-    <!-- metrics -->
-    <div class="metric-grid" id="dash-metrics">
-      <div class="metric">
-        <div class="metric-label">por cobrar</div>
-        <div class="metric-value mv-petal" id="m-pendiente">$0</div>
-        <div class="metric-sub" id="m-pendiente-sub">0 pedidos activos</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">ya cobrado</div>
-        <div class="metric-value mv-sage" id="m-cobrado">$0</div>
-        <div class="metric-sub">total histórico</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">piezas pendientes</div>
-        <div class="metric-value mv-latte" id="m-piezas">0</div>
-        <div class="metric-sub">por bordar / entregar</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">retrasados</div>
-        <div class="metric-value mv-blush" id="m-retrasados">0</div>
-        <div class="metric-sub" id="m-retrasados-sub">todo al día ✓</div>
-      </div>
+  <!-- ══ DASHBOARD ══ -->
+  <div id="tab-dashboard" class="tab active">
+    <div class="display" id="greeting">hola 🌸</div>
+    <div class="metric-grid stagger" id="dash-metrics">
+      <div class="metric"><div class="metric-label">por cobrar</div><div class="metric-value mv-petal" id="m-pend">$0</div><div class="metric-sub" id="m-pend-sub">0 pedidos</div></div>
+      <div class="metric"><div class="metric-label">ya cobrado</div><div class="metric-value mv-sage" id="m-cobr">$0</div><div class="metric-sub">total histórico</div></div>
+      <div class="metric"><div class="metric-label">piezas pendientes</div><div class="metric-value mv-latte" id="m-pzas">0</div><div class="metric-sub">por bordar</div></div>
+      <div class="metric"><div class="metric-label">retrasados</div><div class="metric-value mv-blush" id="m-late">0</div><div class="metric-sub" id="m-late-sub">todo al día ✓</div></div>
     </div>
-
-    <!-- quick access -->
-    <div class="section-label">acceso rápido</div>
+    <div class="sec-label">acceso rápido</div>
     <div class="quick-strip">
-      <div class="quick-card" onclick="openNewOrder()">
-        <i class="ti ti-plus"></i>
-        <span>nuevo pedido</span>
-      </div>
-      <div class="quick-card" onclick="switchTab('inventory')">
-        <i class="ti ti-shirt"></i>
-        <span>inventario</span>
-      </div>
-      <div class="quick-card" onclick="switchTab('clients')">
-        <i class="ti ti-users"></i>
-        <span>clientes</span>
-      </div>
-      <div class="quick-card" onclick="exportCSV()">
-        <i class="ti ti-download"></i>
-        <span>exportar</span>
-      </div>
+      <div class="quick-card" onclick="openNewOrder()"><i class="ti ti-plus"></i><span>nuevo pedido</span></div>
+      <div class="quick-card" onclick="switchTab('inventory')"><i class="ti ti-shirt"></i><span>inventario</span></div>
+      <div class="quick-card" onclick="exportCSV()"><i class="ti ti-download"></i><span>exportar</span></div>
+      <div class="quick-card" onclick="exportJSON()"><i class="ti ti-database-export"></i><span>respaldo</span></div>
     </div>
-
-    <!-- upcoming deliveries -->
-    <div class="section-label" style="margin-top:4px">próximas entregas</div>
+    <div class="sec-label" style="margin-top:4px">próximas entregas</div>
     <div class="card" id="dash-upcoming"></div>
-
-    <!-- who owes -->
-    <div class="section-label" style="margin-top:4px">quién debe</div>
+    <div class="sec-label" style="margin-top:4px">quién debe</div>
     <div class="card" id="dash-debtors"></div>
-
-    <!-- inventory alerts -->
-    <div class="section-label" style="margin-top:4px">alertas de prendas</div>
-    <div id="dash-inventory-alerts"></div>
+    <div class="sec-label" style="margin-top:4px">alertas</div>
+    <div id="dash-alerts"></div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════
-       TAB: ORDERS
-  ═══════════════════════════════════════════════════ -->
-  <div id="tab-orders" class="tab-content" style="display:none">
-    <div class="display-title">pedidos</div>
+  <!-- ══ ORDERS ══ -->
+  <div id="tab-orders" class="tab">
+    <div class="display">pedidos</div>
     <div class="filter-row" id="order-filters">
       <div class="filter-chip active" data-filter="all">Todos</div>
       <div class="filter-chip" data-filter="pending">Sin anticipo</div>
       <div class="filter-chip" data-filter="partial">Con anticipo</div>
       <div class="filter-chip" data-filter="done">Entregados</div>
       <div class="filter-chip" data-filter="late">Retrasados</div>
+      <div class="filter-chip" data-filter="urgent">Urgentes</div>
     </div>
     <div id="orders-list"></div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════
-       TAB: INVENTORY
-  ═══════════════════════════════════════════════════ -->
-  <div id="tab-inventory" class="tab-content" style="display:none">
-    <div class="display-title">mis prendas</div>
-
-    <div class="section-label">
-      stock disponible
-      <button class="btn btn-sm btn-primary" onclick="openAddInventory()">
-        <i class="ti ti-plus"></i> agregar
-      </button>
-    </div>
-    <div class="card" id="inv-list-wrap"><div class="inv-list" id="inv-list"></div></div>
-
-    <div class="section-label" style="margin-top:16px">qué necesitas comprar</div>
+  <!-- ══ INVENTORY ══ -->
+  <div id="tab-inventory" class="tab">
+    <div class="display">mis prendas</div>
+    <div class="sec-label">stock disponible <button class="btn btn-sm btn-primary" onclick="openAddInv()"><i class="ti ti-plus"></i> agregar</button></div>
+    <div class="card"><div id="inv-list"></div></div>
+    <div class="sec-label" style="margin-top:16px">lista de compras</div>
     <div class="card" id="needs-card"></div>
-
-    <div class="section-label" style="margin-top:16px">resumen por tipo</div>
-    <div class="card" id="inv-summary"></div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════
-       TAB: CLIENTS
-  ═══════════════════════════════════════════════════ -->
-  <div id="tab-clients" class="tab-content" style="display:none">
-    <div class="display-title">mis clientes</div>
-    <div id="clients-list"></div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════
-       TAB: CALENDAR / AGENDA
-  ═══════════════════════════════════════════════════ -->
-  <div id="tab-calendar" class="tab-content" style="display:none">
-    <div class="display-title">agenda</div>
-
-    <div class="alert alert-pink" style="margin-bottom:20px">
-      <i class="ti ti-calendar-star"></i>
-      <div>Toca el botón <strong>📅</strong> en cualquier pedido para descargar el evento y agregarlo a tu Calendario de iPhone/iPad.</div>
-    </div>
-
-    <div class="section-label">cómo agregar al calendario</div>
+    <div class="sec-label" style="margin-top:16px">importar respaldo</div>
     <div class="card">
-      <div class="cal-step">
-        <div class="cal-num">1</div>
-        <div class="cal-step-body">
-          <div class="cal-step-title">Abre el pedido</div>
-          <div class="cal-step-desc">Ve a la pestaña <em>Pedidos</em> y toca el ícono de calendario <i class="ti ti-calendar-plus" style="font-size:13px"></i> en el pedido que quieras.</div>
-        </div>
-      </div>
-      <div class="cal-step">
-        <div class="cal-num">2</div>
-        <div class="cal-step-body">
-          <div class="cal-step-title">Se descarga un archivo .ics</div>
-          <div class="cal-step-desc">Se descarga automáticamente. En iPhone/iPad iOS lo abre directamente la app de <strong>Calendario</strong>.</div>
-        </div>
-      </div>
-      <div class="cal-step">
-        <div class="cal-num">3</div>
-        <div class="cal-step-body">
-          <div class="cal-step-title">Confirma en Calendario</div>
-          <div class="cal-step-desc">Toca "Agregar" en la pantalla que aparece. El evento incluye el nombre del cliente, diseño y lo que falta por cobrar.</div>
-        </div>
-      </div>
-      <div class="cal-step">
-        <div class="cal-num">4</div>
-        <div class="cal-step-body">
-          <div class="cal-step-title">Tip: instala como app</div>
-          <div class="cal-step-desc">En Safari, toca el botón Compartir (<i class="ti ti-upload" style="font-size:13px"></i>) → <strong>"Agregar a pantalla de inicio"</strong> para tener pauls como app nativa en tu iPad.</div>
-        </div>
-      </div>
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">Restaura un respaldo JSON exportado anteriormente.</p>
+      <label class="btn btn-full"><i class="ti ti-upload"></i> importar JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
     </div>
+  </div>
 
-    <div class="section-label" style="margin-top:16px">próximas entregas</div>
+  <!-- ══ CALENDAR ══ -->
+  <div id="tab-calendar" class="tab">
+    <div class="display">agenda</div>
+    <div class="card">
+      <div class="cal-header">
+        <button class="btn btn-ghost btn-icon" onclick="calPrev()"><i class="ti ti-chevron-left"></i></button>
+        <div class="cal-month" id="cal-month-label"></div>
+        <button class="btn btn-ghost btn-icon" onclick="calNext()"><i class="ti ti-chevron-right"></i></button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div id="cal-day-detail"></div>
+    <div class="alert alert-pink" style="margin-top:12px">
+      <i class="ti ti-calendar-star"></i>
+      <div>Toca 📅 en cualquier pedido para exportar el evento a tu Calendario de iPhone/iPad.</div>
+    </div>
+    <div class="sec-label" style="margin-top:16px">todas las entregas pendientes</div>
     <div class="card" id="cal-list"></div>
   </div>
 
-  <!-- FAB -->
-  <button class="fab" id="fab-btn" onclick="openNewOrder()" aria-label="nuevo pedido">
-    <i class="ti ti-plus"></i>
-  </button>
+  <!-- ══ FINANCIALS ══ -->
+  <div id="tab-financials" class="tab">
+    <div class="display">finanzas</div>
+    <div class="fin-period-row" id="fin-periods">
+      <div class="period-chip active" data-period="week">Esta semana</div>
+      <div class="period-chip" data-period="month">Este mes</div>
+      <div class="period-chip" data-period="3month">3 meses</div>
+      <div class="period-chip" data-period="year">Este año</div>
+      <div class="period-chip" data-period="all">Todo</div>
+    </div>
+    <div class="fin-stats stagger" id="fin-stats"></div>
+    <div class="chart-wrap">
+      <div class="chart-title">ingresos por período</div>
+      <div class="bar-chart" id="fin-chart"></div>
+    </div>
+    <div class="sec-label" style="margin-top:4px">historial de transacciones</div>
+    <div class="card" id="fin-transactions"></div>
+    <div class="sec-label" style="margin-top:4px">clientes top</div>
+    <div class="card" id="fin-top-clients"></div>
+  </div>
 
-  <!-- Bottom nav (mobile) -->
-  <nav class="bottom-nav" id="bottom-nav">
+  <!-- ══ CLIENTS ══ -->
+  <div id="tab-clients" class="tab">
+    <div class="display">clientes</div>
+    <div id="clients-list"></div>
+  </div>
+
+
+  <!-- ══ SETTINGS ══ -->
+  <div id="tab-settings" class="tab">
+    <div class="display">ajustes</div>
+
+    <!-- BACKUP SECTION -->
+    <div class="settings-section">
+      <div class="settings-title">💾 respaldo de datos</div>
+      <div class="backup-info">
+        <div class="backup-info-title"><i class="ti ti-shield-check"></i> protege tu información</div>
+        <div class="backup-info-text">Descarga un respaldo cada semana y guárdalo en tu iCloud Drive. Si algo pasa con el navegador, puedes restaurar todo en segundos con el archivo JSON.</div>
+      </div>
+
+      <div class="settings-row" onclick="exportJSON()">
+        <div class="settings-row-icon sri-green"><i class="ti ti-database-export"></i></div>
+        <div class="settings-row-body">
+          <div class="settings-row-title">Descargar respaldo completo</div>
+          <div class="settings-row-sub">Exporta todos tus pedidos, inventario y clientes como archivo .json</div>
+        </div>
+        <div class="settings-row-right"><i class="ti ti-download"></i></div>
+      </div>
+
+      <label class="settings-row" style="cursor:pointer">
+        <div class="settings-row-icon sri-petal"><i class="ti ti-database-import"></i></div>
+        <div class="settings-row-body">
+          <div class="settings-row-title">Restaurar respaldo</div>
+          <div class="settings-row-sub">Importa un archivo .json previamente guardado</div>
+        </div>
+        <div class="settings-row-right"><i class="ti ti-upload"></i></div>
+        <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+      </label>
+
+      <div class="settings-row" onclick="exportCSV()">
+        <div class="settings-row-icon sri-latte"><i class="ti ti-table-export"></i></div>
+        <div class="settings-row-body">
+          <div class="settings-row-title">Exportar a Excel / CSV</div>
+          <div class="settings-row-sub">Descarga todos los pedidos en formato .csv para Excel o Google Sheets</div>
+        </div>
+        <div class="settings-row-right"><i class="ti ti-download"></i></div>
+      </div>
+
+      <div class="last-backup" id="last-backup-label">último respaldo: nunca</div>
+    </div>
+
+    <div class="settings-divider"></div>
+
+    <!-- APPEARANCE -->
+    <div class="settings-section">
+      <div class="settings-title">🎨 apariencia</div>
+
+      <div class="settings-row" style="cursor:default">
+        <div class="settings-row-icon sri-petal"><i class="ti ti-moon"></i></div>
+        <div class="settings-row-body">
+          <div class="settings-row-title">Tema oscuro</div>
+          <div class="settings-row-sub">Cambia entre modo claro y oscuro</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="dark-toggle" onchange="toggleDark(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-divider"></div>
+
+    <!-- INFO -->
+    <div class="settings-section">
+      <div class="settings-title">📱 instalar como app</div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--ink2);line-height:1.7">
+          <div style="margin-bottom:8px">Para usar pauls como app nativa en tu iPhone o iPad:</div>
+          <div style="margin-bottom:6px">1. Abre esta página en <b>Safari</b></div>
+          <div style="margin-bottom:6px">2. Toca el botón compartir <b>⬆️</b></div>
+          <div style="margin-bottom:6px">3. Selecciona <b>"Agregar a pantalla de inicio"</b></div>
+          <div>4. Ponle nombre <b>pauls</b> y listo ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-divider"></div>
+
+    <!-- DANGER ZONE -->
+    <div class="settings-section">
+      <div class="settings-title">⚠️ zona de riesgo</div>
+      <div class="danger-zone">
+        <div class="danger-zone-title">eliminar todos los datos</div>
+        <p style="font-size:12px;color:var(--danger2);margin-bottom:12px;line-height:1.5">Esta acción borrará permanentemente todos tus pedidos, inventario y clientes. No se puede deshacer. Descarga un respaldo antes.</p>
+        <button class="btn btn-danger btn-full" onclick="dangerClearAll()"><i class="ti ti-trash"></i> borrar todo</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:24px 0 8px;font-size:12px;color:var(--ink4)">
+      pauls · gestión de pedidos<br>
+      <span style="font-family:var(--ff-d);font-style:italic">hecho con 🤍</span>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="fab-btn" onclick="openNewOrder()"><i class="ti ti-plus"></i></button>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Inicio</button>
     <button class="nav-btn" data-tab="orders"><i class="ti ti-clipboard-list"></i>Pedidos</button>
     <button class="nav-btn" data-tab="inventory"><i class="ti ti-shirt"></i>Prendas</button>
+    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar"></i>Agenda</button>
+    <button class="nav-btn" data-tab="financials"><i class="ti ti-chart-bar"></i>Finanzas</button>
     <button class="nav-btn" data-tab="clients"><i class="ti ti-users"></i>Clientes</button>
-    <button class="nav-btn" data-tab="calendar"><i class="ti ti-calendar-event"></i>Agenda</button>
+    <button class="nav-btn" data-tab="settings"><i class="ti ti-settings"></i>Ajustes</button>
   </nav>
 </div>
 
-<!-- ══════════════════════════════════════════════════
-     MODAL: NEW / EDIT ORDER
-═══════════════════════════════════════════════════ -->
+<!-- MODAL: ORDER FORM -->
 <div class="modal-overlay" id="modal-order">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title" id="order-modal-title">
-      <i class="ti ti-clipboard-plus" style="color:var(--petal-dark)"></i>
-      <span id="order-modal-label">nuevo pedido</span>
-    </div>
+    <div class="modal-title"><i class="ti ti-clipboard-plus" style="color:var(--petal3)"></i><span id="order-modal-label">nuevo pedido</span></div>
     <div id="order-form-body"></div>
-  </div>
-</div>
-
-<!-- MODAL: ADD INVENTORY -->
-<div class="modal-overlay" id="modal-inv">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title"><i class="ti ti-shirt" style="color:var(--petal-dark)"></i> agregar prenda</div>
-    <div class="form-group">
-      <label class="form-label">tipo de prenda</label>
-      <input class="form-input" id="inv-type" list="inv-type-list" placeholder="Playera, Hoodie, Sudadera...">
-      <datalist id="inv-type-list">
-        <option value="Playera"><option value="Hoodie"><option value="Sudadera"><option value="Polo">
-        <option value="Camiseta sin mangas"><option value="Top"><option value="Pieza propia">
-      </datalist>
-    </div>
-    <div class="form-group">
-      <label class="form-label">talla</label>
-      <div class="pill-group" id="inv-size-pills">
-        <div class="pill" data-size="XS">XS</div><div class="pill" data-size="S">S</div>
-        <div class="pill" data-size="M">M</div><div class="pill" data-size="L">L</div>
-        <div class="pill" data-size="XL">XL</div><div class="pill" data-size="2XL">2XL</div>
-        <div class="pill" data-size="3XL">3XL</div><div class="pill" data-size="Única">Única</div>
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">cantidad</label>
-      <input class="form-input" id="inv-qty" type="number" min="1" value="1">
-    </div>
-    <div class="form-group">
-      <label class="form-label">costo por pieza (opcional)</label>
-      <input class="form-input" id="inv-cost" type="number" min="0" placeholder="0">
-    </div>
-    <div style="display:flex;gap:10px;margin-top:4px">
-      <button class="btn btn-primary btn-full" onclick="saveInventoryItem()"><i class="ti ti-plus"></i> agregar</button>
-      <button class="btn" onclick="closeModal('modal-inv')"><i class="ti ti-x"></i></button>
-    </div>
   </div>
 </div>
 
@@ -819,286 +715,485 @@ textarea.form-input { resize: none; min-height: 72px; }
 <div class="modal-overlay" id="modal-cobrar">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title"><i class="ti ti-cash" style="color:var(--sage-dark)"></i> registrar pago</div>
+    <div class="modal-title"><i class="ti ti-cash" style="color:var(--sage3)"></i> registrar pago</div>
     <div id="cobrar-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: ADD INVENTORY -->
+<div class="modal-overlay" id="modal-inv">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-shirt" style="color:var(--petal3)"></i> agregar prenda</div>
+    <div class="form-group"><label class="form-label">tipo de prenda</label><input class="form-input" id="inv-type" list="inv-type-list" placeholder="Playera, Hoodie..."><datalist id="inv-type-list"><option value="Playera"><option value="Hoodie"><option value="Sudadera"><option value="Polo"><option value="Top"><option value="Camiseta sin mangas"><option value="Pieza propia"></datalist></div>
+    <div class="form-group"><label class="form-label">talla</label><div class="pill-group" id="inv-size-pills"><div class="pill active" data-s="XS">XS</div><div class="pill" data-s="S">S</div><div class="pill" data-s="M">M</div><div class="pill" data-s="L">L</div><div class="pill" data-s="XL">XL</div><div class="pill" data-s="2XL">2XL</div><div class="pill" data-s="3XL">3XL</div><div class="pill" data-s="Única">Única</div></div></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">cantidad</label><input class="form-input" id="inv-qty" type="number" min="1" value="1"></div>
+      <div class="form-group"><label class="form-label">costo/pza</label><input class="form-input" id="inv-cost" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div style="display:flex;gap:10px"><button class="btn btn-primary btn-full" onclick="saveInvItem()"><i class="ti ti-plus"></i> agregar</button><button class="btn btn-icon" onclick="closeModal('modal-inv')"><i class="ti ti-x"></i></button></div>
   </div>
 </div>
 
 <!-- MODAL: SEARCH -->
 <div class="modal-overlay" id="modal-search">
-  <div class="modal" style="border-radius:24px 24px 0 0">
+  <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title"><i class="ti ti-search" style="color:var(--petal-dark)"></i> buscar</div>
+    <div class="modal-title"><i class="ti ti-search" style="color:var(--petal3)"></i> buscar</div>
     <input class="form-input" id="search-input" placeholder="Cliente, diseño, producto..." style="margin-bottom:16px">
     <div id="search-results"></div>
   </div>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close"><i class="ti ti-x"></i></button>
+  <img id="lightbox-img" src="" alt="referencia">
+</div>
+
 <script>
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════════ */
+const SIZES  = ['XS','S','M','L','XL','2XL','3XL','Única'];
+const TYPES  = ['Playera','Hoodie','Sudadera','Polo','Top','Camiseta sin mangas','Pieza propia'];
+const COLORS = ['Blanca','Negra','Gris','Beige','Rosa','Azul marino','Roja','Verde olivo','Morada','Personalizada'];
+const SK = 'pauls_v4';
+
+/* ═══════════════════════════════════════════════
    STATE
-═══════════════════════════════════════════════════════ */
-const SIZES   = ['XS','S','M','L','XL','2XL','3XL','Única'];
-const TYPES   = ['Playera','Hoodie','Sudadera','Polo','Camiseta sin mangas','Top','Pieza propia'];
-const COLORS  = ['Blanca','Negra','Gris','Beige','Rosa','Azul marino','Roja','Verde olivo','Morada','Personalizada'];
-const STORAGE_KEY = 'pauls_v3';
-
-let state = { orders: [], inventory: {}, clients: [], nextId: 1, settings: { name: 'pauls' } };
+═══════════════════════════════════════════════ */
+let S = { orders:[], inventory:{}, clients:[], transactions:[], nextId:1, dark:false };
 let editingOrderId = null;
-let selectedSize   = 'M';
-let selectedType   = 'Playera';
-let invSelectedSize = 'M';
-let currentFilter  = 'all';
-let activeTab      = 'dashboard';
+let orderItems = []; // [{type,size,color,design,qty,images:[base64]}]
+let invSize = 'M';
+let activeTab = 'dashboard';
+let currentFilter = 'all';
+let calDate = new Date(); calDate.setDate(1);
+let selectedCalDay = null;
+let finPeriod = 'month';
 
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
-}
-function load() {
-  try {
-    const s = localStorage.getItem(STORAGE_KEY);
-    if (s) { const p = JSON.parse(s); state = { ...state, ...p }; }
-    if (!state.inventory) state.inventory = {};
-    if (!state.clients)   state.clients   = [];
-    if (!state.settings)  state.settings  = { name: 'pauls' };
-  } catch(e) {}
+/* ═══════════════════════════════════════════════
+   PERSIST
+═══════════════════════════════════════════════ */
+function save(){ try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const d = localStorage.getItem(SK);
+    if(d){ const p=JSON.parse(d); S={...S,...p}; }
+    if(!S.inventory) S.inventory={};
+    if(!S.transactions) S.transactions=[];
+  }catch(e){}
 }
 
-/* ═══════════════════════════════════════════════════════
-   HELPERS
-═══════════════════════════════════════════════════════ */
-const $ = id => document.getElementById(id);
-const fmt = n => '$' + Number(n || 0).toLocaleString('es-MX');
-const fmtDate = s => { const d = new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}); };
-const fmtDateShort = s => { const d = new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'}); };
-const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
-const daysUntil = s => Math.round((new Date(s+'T00:00:00') - today()) / 86400000);
-const initials = name => name.trim().split(' ').slice(0,2).map(w=>w[0].toUpperCase()).join('');
+/* ═══════════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════════ */
+const $  = id => document.getElementById(id);
+const fmt = n => '$'+Number(n||0).toLocaleString('es-MX');
+const fmtS = s => { const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'}); };
+const fmtL = s => { const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}); };
 const todayStr = () => new Date().toISOString().split('T')[0];
+const daysTo = s => Math.round((new Date(s+'T00:00:00')-startOfDay())/86400000);
+const startOfDay = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const initials = n => n.trim().split(' ').slice(0,2).map(w=>w[0]?.toUpperCase()||'').join('');
+const totalItems = o => (o.items||[]).reduce((a,i)=>a+(parseInt(i.qty)||1),0);
 
-function getStatus(o) {
-  if (o.status === 'done') return 'done';
-  const d = daysUntil(o.delivery);
-  if (d < 0) return 'late';
-  if (o.paid >= o.total) return 'done';
-  if (o.paid > 0) return 'partial';
+function getStatus(o){
+  if(o.status==='done') return 'done';
+  if(daysTo(o.delivery)<0) return 'late';
+  if(o.paid>=o.total) return 'done';
+  if(o.paid>0) return 'partial';
   return 'pending';
 }
-
-function statusBadge(st) {
-  const map = {
-    pending:  ['b-pending',  'sin anticipo'],
-    partial:  ['b-partial',  'con anticipo'],
-    done:     ['b-done',     'entregado'],
-    late:     ['b-late',     'retrasado'],
-  };
-  const [cls, label] = map[st] || map.pending;
-  return `<span class="badge ${cls}">${label}</span>`;
+function statusBadge(st){
+  const m={pending:['b-pending','sin anticipo'],partial:['b-partial','con anticipo'],done:['b-done','entregado'],late:['b-late','retrasado']};
+  const [c,l]=m[st]||m.pending;
+  return `<span class="badge ${c}">${l}</span>`;
+}
+function greet(){
+  const h=new Date().getHours();
+  return h<12?'hola, buenos días 🌸':h<19?'hola, buenas tardes 🌸':'hola, buenas noches ✨';
 }
 
-function greetingByHour() {
-  const h = new Date().getHours();
-  if (h < 12) return 'hola, buenos días 🌸';
-  if (h < 19) return 'hola, buenas tardes 🌸';
-  return 'hola, buenas noches ✨';
+/* ═══════════════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════════════ */
+function applyTheme(){
+  document.body.classList.toggle('dark',S.dark);
+  $('theme-btn').innerHTML = S.dark?'<i class="ti ti-sun"></i>':'<i class="ti ti-moon"></i>';
 }
+$('theme-btn').addEventListener('click',()=>{ S.dark=!S.dark; save(); applyTheme(); });
 
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    TAB SWITCHING
-═══════════════════════════════════════════════════════ */
-const TABS = ['dashboard','orders','inventory','clients','calendar'];
-
-function switchTab(tab) {
-  activeTab = tab;
-  TABS.forEach(t => { $(('tab-'+t)).style.display = t === tab ? 'block' : 'none'; });
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === tab);
-  });
-  $('fab-btn').style.display = ['dashboard','orders'].includes(tab) ? 'flex' : 'none';
+═══════════════════════════════════════════════ */
+const TABS=['dashboard','orders','inventory','calendar','financials','clients','settings'];
+function switchTab(tab){
+  activeTab=tab;
+  TABS.forEach(t=>{ $(('tab-'+t)).classList.toggle('active',t===tab); });
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('fab-btn').style.display=['dashboard','orders'].includes(tab)?'flex':'none';
   renderAll();
 }
+document.querySelectorAll('.nav-btn').forEach(b=>{ b.addEventListener('click',()=>switchTab(b.dataset.tab)); });
 
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    MODALS
-═══════════════════════════════════════════════════════ */
-function openModal(id) {
-  const el = $(id);
-  el.classList.add('open');
-  document.body.style.overflow = 'hidden';
+═══════════════════════════════════════════════ */
+function openModal(id){ $(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ $(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(o=>{ o.addEventListener('click',e=>{ if(e.target===o) closeModal(o.id); }); });
+
+/* ═══════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════ */
+function openLightbox(src){ $('lightbox-img').src=src; $('lightbox').classList.add('open'); }
+function closeLightbox(){ $('lightbox').classList.remove('open'); }
+
+/* ═══════════════════════════════════════════════
+   IMAGE HANDLING
+═══════════════════════════════════════════════ */
+function readImage(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); }); }
+
+/* ═══════════════════════════════════════════════
+   ORDER FORM
+═══════════════════════════════════════════════ */
+function openNewOrder(){
+  editingOrderId=null;
+  orderItems=[{type:'Playera',size:'M',color:'',design:'',qty:1,images:[]}];
+  $('order-modal-label').textContent='nuevo pedido';
+  renderOrderForm({});
+  openModal('modal-order');
 }
-function closeModal(id) {
-  $(id).classList.remove('open');
-  document.body.style.overflow = '';
+function editOrder(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  editingOrderId=id;
+  orderItems=(o.items||[]).map(i=>({...i,images:i.images||[]}));
+  if(!orderItems.length) orderItems=[{type:o.product||'Playera',size:o.size||'M',color:o.color||'',design:o.design||'',qty:o.qty||1,images:[]}];
+  $('order-modal-label').textContent='editar pedido';
+  renderOrderForm(o);
+  openModal('modal-order');
 }
 
-// Close on backdrop click
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', e => {
-    if (e.target === overlay) closeModal(overlay.id);
+function renderOrderForm(o){
+  const cl=S.clients.map(c=>`<option value="${c}">`).join('');
+  $('order-form-body').innerHTML=`
+    <div class="form-group"><label class="form-label">cliente</label><input class="form-input" id="f-client" list="f-cl-list" placeholder="Nombre de quien pidió" value="${o.client||''}"><datalist id="f-cl-list">${cl}</datalist></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" id="f-phone" placeholder="55 1234 5678" value="${o.phone||''}"></div>
+      <div class="form-group"><label class="form-label">Instagram</label><input class="form-input" id="f-ig" placeholder="@usuario" value="${o.instagram||''}"></div>
+    </div>
+    <div id="order-items-wrap"></div>
+    <button class="btn btn-full" style="margin-bottom:16px" onclick="addOrderItem()"><i class="ti ti-plus"></i> agregar otra prenda</button>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">precio total</label><input class="form-input" id="f-total" type="number" min="0" placeholder="$0" value="${o.total||''}" oninput="updatePaidHint()"></div>
+      <div class="form-group"><label class="form-label">anticipo recibido</label><input class="form-input" id="f-paid" type="number" min="0" placeholder="$0" value="${o.paid||0}"><div id="f-paid-hint" style="font-size:11px;color:var(--ink3);margin-top:4px"></div></div>
+    </div>
+    <div class="form-group"><label class="form-label">fecha de entrega</label><input class="form-input" id="f-delivery" type="date" value="${o.delivery||todayStr()}" min="${todayStr()}"></div>
+    <div class="form-group"><label class="form-label">notas internas</label><input class="form-input" id="f-notes" placeholder="Detalles especiales, referencia de color..." value="${o.notes||''}"></div>
+    <div class="form-group"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="checkbox" id="f-urgent" ${o.urgent?'checked':''} style="width:18px;height:18px;accent-color:var(--petal3)"> Marcar como urgente 🔴</label></div>
+    <div style="display:flex;gap:10px;padding-top:8px">
+      <button class="btn btn-primary btn-full" onclick="saveOrder()"><i class="ti ti-device-floppy"></i> guardar</button>
+      <button class="btn btn-icon" onclick="closeModal('modal-order')"><i class="ti ti-x"></i></button>
+    </div>`;
+  renderOrderItems();
+  updatePaidHint();
+}
+
+function updatePaidHint(){
+  const tot=parseFloat($('f-total')?.value)||0;
+  const hint=$('f-paid-hint'); if(!hint) return;
+  hint.textContent=tot>0?`falta: ${fmt(tot-(parseFloat($('f-paid')?.value)||0))}`:'';
+}
+
+function renderOrderItems(){
+  const wrap=$('order-items-wrap'); if(!wrap) return;
+  wrap.innerHTML=orderItems.map((item,idx)=>`
+    <div class="item-block" id="ib-${idx}">
+      <div class="item-block-header">
+        <span class="item-num">prenda ${idx+1}</span>
+        ${orderItems.length>1?`<button class="btn btn-xs btn-danger" onclick="removeOrderItem(${idx})"><i class="ti ti-trash"></i></button>`:''}
+      </div>
+      <div class="form-group"><label class="form-label">tipo</label><div class="pill-group">${TYPES.map(t=>`<div class="pill${item.type===t?' active':''}" onclick="setItemField(${idx},'type','${t}',this)">${t}</div>`).join('')}</div></div>
+      <div class="form-group"><label class="form-label">talla</label><div class="pill-group">${SIZES.map(s=>`<div class="pill${item.size===s?' active':''}" onclick="setItemField(${idx},'size','${s}',this)">${s}</div>`).join('')}</div></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">color</label><input class="form-input" list="color-list-${idx}" placeholder="Blanca, negra..." value="${item.color||''}" oninput="orderItems[${idx}].color=this.value"><datalist id="color-list-${idx}">${COLORS.map(c=>`<option value="${c}">`).join('')}</datalist></div>
+        <div class="form-group"><label class="form-label">cantidad</label><input class="form-input" type="number" min="1" value="${item.qty||1}" oninput="orderItems[${idx}].qty=parseInt(this.value)||1"></div>
+      </div>
+      <div class="form-group"><label class="form-label">descripción del diseño / bordado</label><textarea class="form-input" placeholder="Iniciales, diseño floral, logo..." oninput="orderItems[${idx}].design=this.value">${item.design||''}</textarea></div>
+      <div class="form-group">
+        <label class="form-label">fotos de referencia</label>
+        <div class="img-preview-row" id="img-row-${idx}">
+          ${(item.images||[]).map((src,ii)=>`<img class="img-thumb" src="${src}" onclick="openLightbox('${src}')">`).join('')}
+          <label class="img-upload-btn"><i class="ti ti-camera"></i><span>foto</span><input type="file" accept="image/*" multiple style="display:none" onchange="addImages(${idx},this)"></label>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function setItemField(idx,field,val,el){
+  orderItems[idx][field]=val;
+  el.closest('.pill-group').querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function addOrderItem(){
+  orderItems.push({type:'Playera',size:'M',color:'',design:'',qty:1,images:[]});
+  renderOrderItems();
+}
+function removeOrderItem(idx){
+  orderItems.splice(idx,1);
+  renderOrderItems();
+}
+async function addImages(idx,input){
+  const files=[...input.files];
+  for(const f of files){
+    if(f.size>3*1024*1024){ alert('La imagen es muy grande (máx 3MB)'); continue; }
+    const b64=await readImage(f);
+    orderItems[idx].images.push(b64);
+  }
+  renderOrderItems();
+}
+
+function saveOrder(){
+  const client=$('f-client').value.trim();
+  const delivery=$('f-delivery').value;
+  const total=parseFloat($('f-total').value)||0;
+  const paid=Math.min(parseFloat($('f-paid').value)||0,total);
+  if(!client){ alert('Ingresa el nombre del cliente'); return; }
+  if(!delivery){ alert('Selecciona fecha de entrega'); return; }
+  if(!total){ alert('Ingresa el precio total'); return; }
+  if(!S.clients.includes(client)) S.clients.push(client);
+  const now=new Date().toISOString();
+  const data={
+    client, delivery, total, paid,
+    phone:$('f-phone').value.trim(),
+    instagram:$('f-ig').value.trim(),
+    notes:$('f-notes').value.trim(),
+    urgent:$('f-urgent').checked,
+    items:orderItems.map(i=>({...i})),
+    status: paid>=total?'done':paid>0?'partial':'pending',
+    updatedAt:now,
+  };
+  // legacy compat fields
+  data.product=orderItems[0]?.type||'Playera';
+  data.size=orderItems[0]?.size||'M';
+  data.qty=totalItems({items:orderItems});
+
+  if(editingOrderId){
+    const idx=S.orders.findIndex(o=>o.id===editingOrderId);
+    const prev=S.orders[idx];
+    S.orders[idx]={...prev,...data};
+    // Log payment diff
+    if(data.paid>prev.paid){ logTransaction(client,'pago',data.paid-prev.paid); }
+  } else {
+    const newOrder={id:S.nextId++,...data,createdAt:now};
+    S.orders.push(newOrder);
+    if(paid>0) logTransaction(client,'anticipo',paid);
+  }
+  save(); closeModal('modal-order'); renderAll();
+}
+
+/* ═══════════════════════════════════════════════
+   TRANSACTIONS LOG
+═══════════════════════════════════════════════ */
+function logTransaction(client,type,amount){
+  S.transactions.push({ id:Date.now(), client, type, amount, date:todayStr() });
+}
+
+/* ═══════════════════════════════════════════════
+   COBRAR
+═══════════════════════════════════════════════ */
+function openCobrar(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const rest=o.total-o.paid;
+  $('cobrar-body').innerHTML=`
+    <div class="card2" style="margin-bottom:16px">
+      <div style="font-weight:500;margin-bottom:10px">${o.client}</div>
+      <div class="detail-row"><span class="d-label">Total</span><span class="d-val">${fmt(o.total)}</span></div>
+      <div class="detail-row"><span class="d-label">Pagado</span><span class="d-val" style="color:var(--sage3)">${fmt(o.paid)}</span></div>
+      <div class="detail-row"><span class="d-label">Falta</span><span class="d-val" style="color:var(--petal3)">${fmt(rest)}</span></div>
+    </div>
+    <div class="form-group"><label class="form-label">monto recibido</label><input class="form-input" id="cobrar-amount" type="number" min="1" max="${rest}" value="${rest}"></div>
+    <div class="form-group"><label class="form-label">método de pago</label><select class="form-input" id="cobrar-method"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>PayPal</option><option>Otro</option></select></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-sage btn-full" onclick="saveCobro(${id})"><i class="ti ti-check"></i> registrar</button><button class="btn btn-icon" onclick="closeModal('modal-cobrar')"><i class="ti ti-x"></i></button></div>`;
+  openModal('modal-cobrar');
+}
+function saveCobro(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const amount=parseFloat($('cobrar-amount').value)||0;
+  if(amount<=0){ alert('Monto inválido'); return; }
+  o.paid=Math.min(o.total,o.paid+amount);
+  if(o.paid>=o.total) o.status='done';
+  else o.status='partial';
+  logTransaction(o.client,'pago',amount);
+  save(); closeModal('modal-cobrar'); renderAll();
+}
+
+/* ═══════════════════════════════════════════════
+   MARK DONE — subtract inventory
+═══════════════════════════════════════════════ */
+function markDone(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  if(!confirm(`¿Marcar el pedido de ${o.client} como entregado?\n\nSe descontarán las prendas del inventario automáticamente.`)) return;
+  o.status='done';
+  // subtract inventory
+  (o.items||[]).forEach(item=>{
+    const key=`${item.type}-${item.size}`;
+    if(S.inventory[key]){ S.inventory[key].qty=Math.max(0,(S.inventory[key].qty||0)-(parseInt(item.qty)||1)); }
   });
-});
+  save(); renderAll();
+}
+function deleteOrder(id){
+  if(!confirm('¿Eliminar este pedido?')) return;
+  S.orders=S.orders.filter(o=>o.id!==id);
+  save(); renderAll();
+}
 
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
+   INSTAGRAM MESSAGE
+═══════════════════════════════════════════════ */
+function sendIG(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const items=(o.items||[]).map(i=>`• ${i.type} talla ${i.size}${i.color?' ('+i.color+')':''}\n  "${i.design||'diseño pendiente'}" ×${i.qty||1}`).join('\n');
+  const msg=`Hola ${o.client} 🌸\n\nTu pedido en pauls está listo ✨\n\n${items}\n\nTotal: ${fmt(o.total)}\nPagado: ${fmt(o.paid)}\nResta: ${fmt(o.total-o.paid)}\n\n¡Gracias por tu confianza! 🤍\n@pauls.mx`;
+  navigator.clipboard.writeText(msg).then(()=>{
+    const ig=o.instagram?.replace('@','');
+    if(ig){ window.open(`https://www.instagram.com/${ig}/`,'_blank'); }
+    else{ window.open('https://www.instagram.com/','_blank'); }
+    setTimeout(()=>alert('✓ Mensaje copiado al portapapeles.\nPégalo en la conversación de Instagram.'),400);
+  }).catch(()=>{ alert(msg); });
+}
+function sendWA(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const items=(o.items||[]).map(i=>`• ${i.type} ${i.size}: "${i.design||'diseño pendiente'}"`).join('\n');
+  const msg=`Hola ${o.client} 🌸\n\nTu pedido en pauls está listo ✨\n${items}\n\nResta: ${fmt(o.total-o.paid)}\n\n¡Gracias! 🤍`;
+  const phone=(o.phone||'').replace(/\D/g,'');
+  const url=phone?`https://wa.me/52${phone}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+/* ═══════════════════════════════════════════════
+   CALENDAR EXPORT
+═══════════════════════════════════════════════ */
+function addToCalendar(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const ds=o.delivery.replace(/-/g,'');
+  const nd=(() =>{ const d=new Date(o.delivery+'T00:00:00'); d.setDate(d.getDate()+1); return d.toISOString().split('T')[0].replace(/-/g,''); })();
+  const title=`Entrega pauls: ${o.client}`;
+  const items=(o.items||[]).map(i=>`${i.type} ${i.size}: ${i.design||'sin diseño'}`).join(' | ');
+  const desc=`${items}\\nTotal: ${fmt(o.total)} | Pagado: ${fmt(o.paid)} | Falta: ${fmt(o.total-o.paid)}${o.phone?'\\nTel: '+o.phone:''}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//pauls//ES','BEGIN:VEVENT',`UID:${id}-${Date.now()}@pauls`,`DTSTAMP:${new Date().toISOString().replace(/[-:.]/g,'').slice(0,15)}Z`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${nd}`,`SUMMARY:${title}`,`DESCRIPTION:${desc}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})); a.download=`pauls-${o.client.replace(/\s+/g,'-')}.ics`; a.click();
+}
+
+/* ═══════════════════════════════════════════════
+   PRINT RECEIPT
+═══════════════════════════════════════════════ */
+function printReceipt(id){
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  const items=(o.items||[]).map(i=>`<tr><td>${i.type} ${i.size}</td><td>${i.color||'—'}</td><td>${i.design||'—'}</td><td>${i.qty||1}</td></tr>`).join('');
+  const w=window.open('','_blank','width=400,height=650');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>body{font-family:'DM Sans',sans-serif;max-width:340px;margin:30px auto;color:#2C2420;font-size:13px}h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:30px;margin-bottom:2px}sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9B8E87}table{width:100%;border-collapse:collapse;margin:16px 0}th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9B8E87;padding:4px 0;border-bottom:1px solid #E5DDD4}td{padding:8px 0;border-bottom:1px solid #F2EDE4;font-size:12px}.total{font-weight:500;font-size:15px;display:flex;justify-content:space-between;padding:10px 0}.footer{margin-top:24px;text-align:center;font-size:11px;color:#9B8E87;font-style:italic}@media print{button{display:none}}</style>
+  </head><body>
+  <h1>pauls<span style="color:#C8867A">.</span></h1><sub>comprobante de pedido</sub>
+  <table><tr><td colspan="4"><b>${o.client}</b></td></tr><tr><td colspan="4" style="font-size:11px;color:#9B8E87">Entrega: ${fmtL(o.delivery)}</td></tr></table>
+  <table><thead><tr><th>Prenda</th><th>Color</th><th>Diseño</th><th>Cant</th></tr></thead><tbody>${items}</tbody></table>
+  <div class="total"><span>Total</span><span>${fmt(o.total)}</span></div>
+  <div class="total"><span>Anticipo</span><span>${fmt(o.paid)}</span></div>
+  <div class="total" style="color:#C8867A"><span>Resta pagar</span><span>${fmt(o.total-o.paid)}</span></div>
+  <div class="footer">gracias por tu confianza 🌸<br>pauls handmade · @pauls.mx</div>
+  <br><button onclick="window.print()">🖨️ imprimir</button>
+  </body></html>`);
+  w.document.close();
+}
+
+/* ═══════════════════════════════════════════════
    RENDER DASHBOARD
-═══════════════════════════════════════════════════════ */
-function renderDashboard() {
-  // greeting
-  const disp = document.querySelector('#tab-dashboard .display-title');
-  if (disp) disp.textContent = greetingByHour();
-
-  const active = state.orders.filter(o => getStatus(o) !== 'done');
-  const totalPending = active.reduce((a,o) => a + (o.total - o.paid), 0);
-  const totalCobrado = state.orders.reduce((a,o) => a + o.paid, 0);
-  const piezas = active.reduce((a,o) => a + (parseInt(o.qty)||1), 0);
-  const late = state.orders.filter(o => getStatus(o) === 'late').length;
-
-  $('m-pendiente').textContent    = fmt(totalPending);
-  $('m-pendiente-sub').textContent = `${active.length} pedido${active.length!==1?'s':''} activo${active.length!==1?'s':''}`;
-  $('m-cobrado').textContent      = fmt(totalCobrado);
-  $('m-piezas').textContent       = piezas;
-  $('m-retrasados').textContent   = late;
-  $('m-retrasados-sub').textContent = late === 0 ? 'todo al día ✓' : `${late} necesita${late>1?'n':''} atención`;
-
-  // notif dot
-  $('notif-dot').style.display = late > 0 ? 'block' : 'none';
+═══════════════════════════════════════════════ */
+function renderDashboard(){
+  const disp=document.querySelector('#tab-dashboard .display'); if(disp) disp.textContent=greet();
+  const active=S.orders.filter(o=>getStatus(o)!=='done');
+  const totalPend=active.reduce((a,o)=>a+(o.total-o.paid),0);
+  const totalCobr=S.orders.reduce((a,o)=>a+o.paid,0);
+  const pzas=active.reduce((a,o)=>a+totalItems(o),0);
+  const late=S.orders.filter(o=>getStatus(o)==='late').length;
+  $('m-pend').textContent=fmt(totalPend); $('m-pend-sub').textContent=`${active.length} pedido${active.length!==1?'s':''} activo${active.length!==1?'s':''}`;
+  $('m-cobr').textContent=fmt(totalCobr);
+  $('m-pzas').textContent=pzas;
+  $('m-late').textContent=late; $('m-late-sub').textContent=late===0?'todo al día ✓':'necesitan atención';
+  $('notif-dot').style.display=late>0?'block':'none';
 
   // upcoming
-  const upcoming = [...active].sort((a,b) => new Date(a.delivery)-new Date(b.delivery)).slice(0,6);
-  $('dash-upcoming').innerHTML = upcoming.length === 0
-    ? emptyMini('¡No hay entregas pendientes! 🎉')
-    : upcoming.map(o => {
-        const d = daysUntil(o.delivery);
-        const dot = d < 0 ? 'u-red' : d <= 3 ? 'u-amber' : 'u-green';
-        const dl = new Date(o.delivery+'T00:00:00');
-        const dayLabel = d < 0 ? `hace ${Math.abs(d)}d` : d === 0 ? 'hoy' : `en ${d}d`;
-        return `<div class="upcoming-item">
-          <div class="upcoming-date-block">
-            <div class="upcoming-day">${dl.getDate()}</div>
-            <div class="upcoming-month">${dl.toLocaleDateString('es-MX',{month:'short'})}</div>
-          </div>
-          <div class="urgency-indicator ${dot}"></div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.client}</div>
-            <div style="font-size:11px;color:var(--ink-light)">${o.product} ${o.size} · ${o.qty||1} pza</div>
-          </div>
-          <div style="text-align:right;flex-shrink:0">
-            <div style="font-size:11px;color:var(--ink-light);margin-bottom:3px">${dayLabel}</div>
-            ${statusBadge(getStatus(o))}
-          </div>
-        </div>`;
-      }).join('');
+  const up=[...active].sort((a,b)=>new Date(a.delivery)-new Date(b.delivery)).slice(0,5);
+  $('dash-upcoming').innerHTML=up.length===0?emptyMini('Sin entregas pendientes 🎉'):up.map(o=>{
+    const d=daysTo(o.delivery); const dl=new Date(o.delivery+'T00:00:00');
+    const dot=d<0?'u-red':d<=3?'u-amber':'u-green';
+    const dl2=d<0?`hace ${Math.abs(d)}d`:d===0?'hoy':`en ${d}d`;
+    return `<div class="row-item"><div class="date-block"><div class="date-day">${dl.getDate()}</div><div class="date-mon">${dl.toLocaleDateString('es-MX',{month:'short'})}</div></div><div class="urgency-dot ${dot}"></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${o.client}${o.urgent?' 🔴':''}</div><div style="font-size:11px;color:var(--ink3)">${totalItems(o)} pza · ${(o.items||[]).map(i=>i.type+' '+i.size).join(', ')}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:11px;color:var(--ink3);margin-bottom:3px">${dl2}</div>${statusBadge(getStatus(o))}</div></div>`;
+  }).join('');
 
   // debtors
-  const debtors = state.orders.filter(o => o.paid < o.total && getStatus(o) !== 'done').sort((a,b)=>(b.total-b.paid)-(a.total-a.paid));
-  $('dash-debtors').innerHTML = debtors.length === 0
-    ? emptyMini('Todos los pagos al corriente ✓')
-    : debtors.map(o => `
-      <div class="detail-row">
-        <div>
-          <div style="font-size:13px;font-weight:500">${o.client}</div>
-          <div style="font-size:11px;color:var(--ink-light)">${(o.design||'').slice(0,30)||o.product}</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:13px;font-weight:500;color:var(--petal-dark)">${fmt(o.total-o.paid)}</div>
-          <div style="font-size:11px;color:var(--ink-light)">de ${fmt(o.total)}</div>
-        </div>
-      </div>`).join('');
+  const db=S.orders.filter(o=>o.paid<o.total&&getStatus(o)!=='done').sort((a,b)=>(b.total-b.paid)-(a.total-a.paid));
+  $('dash-debtors').innerHTML=db.length===0?emptyMini('Todos al corriente ✓'):db.map(o=>`<div class="detail-row"><div><div style="font-size:13px;font-weight:500">${o.client}</div><div style="font-size:11px;color:var(--ink3)">${(o.items||[]).map(i=>i.design||i.type).join(', ').slice(0,40)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500;color:var(--petal3)">${fmt(o.total-o.paid)}</div><div style="font-size:11px;color:var(--ink3)">de ${fmt(o.total)}</div></div></div>`).join('');
 
-  // inventory alerts
-  renderInventoryAlerts();
+  // alerts
+  const needed={};
+  active.forEach(o=>(o.items||[]).forEach(i=>{ const k=`${i.type}-${i.size}`; needed[k]=(needed[k]||0)+(parseInt(i.qty)||1); }));
+  const alerts=Object.entries(needed).filter(([k,q])=>(S.inventory[k]?.qty||0)<q).map(([k,q])=>{ const[p,s]=k.split('-'); return `<div class="alert alert-warn"><i class="ti ti-alert-triangle"></i><div>Faltan <b>${q-(S.inventory[k]?.qty||0)}</b> de <b>${p} ${s}</b> (tienes ${S.inventory[k]?.qty||0}, necesitas ${q})</div></div>`; });
+  $('dash-alerts').innerHTML=alerts.length?alerts.join(''):`<div class="alert alert-ok"><i class="ti ti-circle-check"></i><div>Stock suficiente para todos los pedidos activos.</div></div>`;
 }
 
-function emptyMini(txt) {
-  return `<div style="text-align:center;padding:20px;color:var(--ink-light);font-size:13px">${txt}</div>`;
-}
+function emptyMini(t){ return `<div style="text-align:center;padding:20px;color:var(--ink3);font-size:13px">${t}</div>`; }
 
-function renderInventoryAlerts() {
-  const needed = {};
-  state.orders.filter(o => getStatus(o) !== 'done').forEach(o => {
-    const key = `${o.product}-${o.size}`;
-    needed[key] = (needed[key]||0) + (parseInt(o.qty)||1);
-  });
-  const alerts = [];
-  for (const [key, qty] of Object.entries(needed)) {
-    const have = state.inventory[key]?.qty || 0;
-    if (have < qty) alerts.push({ key, have, need: qty, deficit: qty - have });
-  }
-  const el = $('dash-inventory-alerts');
-  if (alerts.length === 0) {
-    el.innerHTML = `<div class="alert alert-ok"><i class="ti ti-circle-check"></i><div>Tienes stock suficiente para todos los pedidos activos.</div></div>`;
-  } else {
-    el.innerHTML = alerts.map(a => {
-      const [prod, size] = a.key.split('-');
-      return `<div class="alert alert-warn">
-        <i class="ti ti-alert-triangle"></i>
-        <div>Necesitas <strong>${a.deficit} más</strong> de <strong>${prod} ${size}</strong> · tienes ${a.have}, pedido requiere ${a.need}.</div>
-      </div>`;
-    }).join('');
-  }
-}
-
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    RENDER ORDERS
-═══════════════════════════════════════════════════════ */
-function renderOrders(filter) {
-  if (filter !== undefined) currentFilter = filter;
-  let list = [...state.orders];
-  if (currentFilter !== 'all') list = list.filter(o => getStatus(o) === currentFilter);
-  list.sort((a,b) => new Date(a.delivery)-new Date(b.delivery));
-
-  $('orders-list').innerHTML = list.length === 0
-    ? `<div class="empty-state anim-in">
-        <div class="empty-state-icon"><i class="ti ti-clipboard"></i></div>
-        <div class="empty-state-title">${currentFilter==='all' ? 'Aún no hay pedidos' : 'Ningún pedido aquí'}</div>
-        <div class="empty-state-sub">${currentFilter==='all' ? 'Toca el botón rosita para agregar tu primer pedido.' : 'Prueba con otro filtro.'}</div>
-       </div>`
-    : list.map(o => renderOrderCard(o)).join('');
+═══════════════════════════════════════════════ */
+function renderOrders(){
+  let list=[...S.orders];
+  if(currentFilter!=='all') list=list.filter(o=>currentFilter==='urgent'?o.urgent:getStatus(o)===currentFilter);
+  list.sort((a,b)=>new Date(a.delivery)-new Date(b.delivery));
+  $('orders-list').innerHTML=list.length===0?`<div class="empty-state"><div class="empty-icon"><i class="ti ti-clipboard"></i></div><div class="empty-title">${currentFilter==='all'?'Sin pedidos aún':'Ningún pedido aquí'}</div><div class="empty-sub">${currentFilter==='all'?'Toca el botón rosita para agregar tu primer pedido.':'Prueba otro filtro.'}</div></div>`:list.map(o=>buildOrderCard(o)).join('');
 }
+document.querySelectorAll('#order-filters .filter-chip').forEach(c=>{ c.addEventListener('click',()=>{ document.querySelectorAll('#order-filters .filter-chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); currentFilter=c.dataset.filter; renderOrders(); }); });
 
-function renderOrderCard(o) {
-  const st  = getStatus(o);
-  const pct = o.total > 0 ? Math.min(100, Math.round((o.paid / o.total) * 100)) : 0;
-  const d   = daysUntil(o.delivery);
-  const dayLabel = d < 0 ? `<span style="color:#A03030">retrasado ${Math.abs(d)}d</span>`
-                         : d === 0 ? `<span style="color:#8A6010">hoy</span>`
-                         : `en ${d} día${d!==1?'s':''}`;
-  return `
-  <div class="order-card anim-in">
-    <div class="order-card-header">
-      <div class="client-avatar">${initials(o.client)}</div>
-      <div class="order-meta">
-        <div class="order-client-name">${o.client}</div>
-        <div class="order-product-line">${o.product} · talla ${o.size} · ${o.qty||1} pza · ${o.color||''}</div>
+function buildOrderCard(o){
+  const st=getStatus(o); const pct=o.total>0?Math.min(100,Math.round(o.paid/o.total*100)):0;
+  const d=daysTo(o.delivery);
+  const dl=d<0?`<span style="color:var(--danger2)">retrasado ${Math.abs(d)}d</span>`:d===0?`<span style="color:var(--amber2)">hoy</span>`:`en ${d}d`;
+  const itemsHtml=(o.items||[]).map(i=>`
+    <div class="oc-item-row">
+      ${(i.images||[]).length?`<img class="oc-item-img" src="${i.images[0]}" onclick="openLightbox('${i.images[0]}')">`:`<div class="oc-item-img-ph"><i class="ti ti-shirt"></i></div>`}
+      <div class="oc-item-info">
+        <div class="oc-item-name">${i.type} <span style="color:var(--ink3);font-weight:400">· ${i.size}${i.color?' · '+i.color:''} · ×${i.qty||1}</span></div>
+        ${i.design?`<div class="oc-item-design">"${i.design}"</div>`:''}
+        ${(i.images||[]).length>1?`<div style="font-size:10px;color:var(--ink3)">${i.images.length} fotos · <span style="cursor:pointer;color:var(--petal3)" onclick="showAllImages(${o.id},${(o.items||[]).indexOf(i)})">ver todas</span></div>`:''}
       </div>
+    </div>`).join('');
+  return `<div class="order-card anim-in${o.urgent?' urgent':''}">
+    <div class="oc-header">
+      <div class="client-av">${initials(o.client)}</div>
+      <div class="oc-meta"><div class="oc-name">${o.client}${o.urgent?' <span class="badge b-urgent">🔴 urgente</span>':''}</div><div class="oc-sub">${totalItems(o)} pza · entrega ${fmtS(o.delivery)} · ${dl}</div></div>
       ${statusBadge(st)}
     </div>
-    ${o.design ? `<div class="order-design-note">"${o.design}"</div>` : ''}
-    <div class="order-detail-grid">
-      <div class="od-item">
-        <div class="od-label">entrega</div>
-        <div class="od-val" style="font-size:12px">${fmtDateShort(o.delivery)}<br><span style="font-weight:400;color:var(--ink-light);font-size:11px">${dayLabel}</span></div>
-      </div>
-      <div class="od-item">
-        <div class="od-label">total</div>
-        <div class="od-val">${fmt(o.total)}</div>
-      </div>
-      <div class="od-item">
-        <div class="od-label">falta cobrar</div>
-        <div class="od-val" style="color:${o.total-o.paid>0?'var(--petal-dark)':'var(--sage-dark)'}">${fmt(o.total-o.paid)}</div>
-      </div>
+    <div class="oc-items">${itemsHtml}</div>
+    <div class="oc-financials">
+      <div class="oc-fin-item"><div class="od-label">total</div><div class="od-val">${fmt(o.total)}</div></div>
+      <div class="oc-fin-item"><div class="od-label">pagado</div><div class="od-val" style="color:var(--sage3)">${fmt(o.paid)}</div></div>
+      <div class="oc-fin-item"><div class="od-label">falta</div><div class="od-val" style="color:${o.total-o.paid>0?'var(--petal3)':'var(--sage3)'}">${fmt(o.total-o.paid)}</div></div>
     </div>
-    <div class="order-progress">
-      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct===100?'var(--sage-dark)':'var(--petal-dark)'}"></div></div>
+    <div class="oc-progress">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct===100?'var(--sage3)':'var(--petal3)'}"></div></div>
       <div class="progress-info"><span>${fmt(o.paid)} pagado</span><span>${pct}%</span></div>
     </div>
-    ${o.notes ? `<div style="padding:0 16px 10px;font-size:12px;color:var(--ink-light)"><i class="ti ti-note" style="font-size:12px"></i> ${o.notes}</div>` : ''}
-    <div class="order-actions">
+    ${o.notes?`<div style="padding:0 16px 10px;font-size:12px;color:var(--ink3);font-style:italic">"${o.notes}"</div>`:''}
+    <div class="oc-actions">
       ${st!=='done'?`<button class="btn btn-sm btn-sage" onclick="openCobrar(${o.id})"><i class="ti ti-cash"></i> cobrar</button>`:''}
       ${st!=='done'?`<button class="btn btn-sm btn-primary" onclick="markDone(${o.id})"><i class="ti ti-check"></i> entregar</button>`:''}
+      ${o.instagram?`<button class="btn btn-sm" onclick="sendIG(${o.id})" title="Instagram"><i class="ti ti-brand-instagram" style="color:#E1306C"></i></button>`:''}
+      ${o.phone?`<button class="btn btn-sm" onclick="sendWA(${o.id})" title="WhatsApp"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i></button>`:''}
       <button class="btn btn-sm" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button>
       <button class="btn btn-sm" onclick="printReceipt(${o.id})"><i class="ti ti-receipt"></i></button>
       <button class="btn btn-sm" onclick="editOrder(${o.id})"><i class="ti ti-edit"></i></button>
@@ -1107,565 +1202,300 @@ function renderOrderCard(o) {
   </div>`;
 }
 
-/* ═══════════════════════════════════════════════════════
-   ORDER FILTERS
-═══════════════════════════════════════════════════════ */
-document.querySelectorAll('#order-filters .filter-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('#order-filters .filter-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    renderOrders(chip.dataset.filter);
-  });
-});
-
-/* ═══════════════════════════════════════════════════════
-   ORDER FORM
-═══════════════════════════════════════════════════════ */
-function openNewOrder(prefill) {
-  editingOrderId = null;
-  selectedSize   = 'M';
-  selectedType   = 'Playera';
-  $('order-modal-label').textContent = 'nuevo pedido';
-  buildOrderForm(prefill || {});
-  openModal('modal-order');
+function showAllImages(orderId, itemIdx){
+  const o=S.orders.find(x=>x.id===orderId); if(!o) return;
+  const item=(o.items||[])[itemIdx]; if(!item) return;
+  // simple gallery view
+  const imgs=item.images||[];
+  if(!imgs.length) return;
+  openLightbox(imgs[0]); // for now open first; could build carousel
 }
 
-function editOrder(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  editingOrderId = id;
-  selectedSize   = o.size;
-  selectedType   = o.product;
-  $('order-modal-label').textContent = 'editar pedido';
-  buildOrderForm(o);
-  openModal('modal-order');
+/* ═══════════════════════════════════════════════
+   RENDER INVENTORY
+═══════════════════════════════════════════════ */
+function renderInventory(){
+  const needed={};
+  S.orders.filter(o=>getStatus(o)!=='done').forEach(o=>(o.items||[]).forEach(i=>{ const k=`${i.type}-${i.size}`; needed[k]=(needed[k]||0)+(parseInt(i.qty)||1); }));
+  const all=new Set([...Object.keys(S.inventory),...Object.keys(needed)]);
+  $('inv-list').innerHTML=[...all].sort().map(key=>{
+    const[p,s]=key.split('-'); const have=(S.inventory[key]?.qty||0); const need=needed[key]||0; const def=Math.max(0,need-have);
+    return `<div class="inv-item">
+      <div class="inv-label"><div class="inv-name">${p} <span style="color:var(--ink3);font-weight:400">· ${s}</span></div>${need?`<div class="inv-sub" style="color:${def?'var(--danger2)':'var(--sage3)'}">${def?`faltan ${def}`:'✓ cubierto'} (reservado: ${need})</div>`:''}</div>
+      <div class="qty-controls"><button class="qty-btn" onclick="chgInv('${key}',-1)">−</button><span class="qty-val">${have}</span><button class="qty-btn" onclick="chgInv('${key}',1)">+</button></div>
+    </div>`;
+  }).join('')||emptyMini('Agrega prendas a tu inventario');
+
+  const compras=Object.entries(needed).map(([k,q])=>({k,q,have:S.inventory[k]?.qty||0,def:q-(S.inventory[k]?.qty||0)})).filter(x=>x.def>0);
+  $('needs-card').innerHTML=compras.length===0?emptyMini('Todo cubierto ✓'):compras.map(c=>{ const[p,s]=c.k.split('-'); return `<div class="detail-row"><span>${p} talla ${s}</span><span class="d-val" style="color:var(--petal3)">comprar ${c.def} pza${c.def!==1?'s':''}</span></div>`; }).join('');
+}
+function chgInv(key,delta){
+  if(!S.inventory[key]) S.inventory[key]={qty:0,cost:0};
+  S.inventory[key].qty=Math.max(0,(S.inventory[key].qty||0)+delta);
+  save(); renderInventory(); renderDashboard();
+}
+function openAddInv(){
+  $('inv-type').value=''; $('inv-qty').value='1'; $('inv-cost').value='';
+  document.querySelectorAll('#inv-size-pills .pill').forEach(p=>p.classList.toggle('active',p.dataset.s==='M'));
+  invSize='M'; openModal('modal-inv');
+}
+document.querySelectorAll('#inv-size-pills .pill').forEach(p=>{ p.addEventListener('click',()=>{ document.querySelectorAll('#inv-size-pills .pill').forEach(x=>x.classList.remove('active')); p.classList.add('active'); invSize=p.dataset.s; }); });
+function saveInvItem(){
+  const type=$('inv-type').value.trim(); if(!type){ alert('Tipo de prenda requerido'); return; }
+  const key=`${type}-${invSize}`;
+  if(!S.inventory[key]) S.inventory[key]={qty:0,cost:0};
+  S.inventory[key].qty+=(parseInt($('inv-qty').value)||1);
+  const cost=parseFloat($('inv-cost').value)||0; if(cost) S.inventory[key].cost=cost;
+  save(); closeModal('modal-inv'); renderInventory();
 }
 
-function buildOrderForm(o) {
-  const clientList = state.clients.map(c=>`<option value="${c}">`).join('');
-  const today0 = todayStr();
-  $('order-form-body').innerHTML = `
-    <div class="form-group">
-      <label class="form-label">cliente</label>
-      <input class="form-input" id="f-client" list="f-client-list" placeholder="Nombre de quien pidió" value="${o.client||''}">
-      <datalist id="f-client-list">${clientList}</datalist>
-    </div>
+/* ═══════════════════════════════════════════════
+   CALENDAR RENDER
+═══════════════════════════════════════════════ */
+function renderCalendar(){
+  const y=calDate.getFullYear(), m=calDate.getMonth();
+  $('cal-month-label').textContent=new Date(y,m,1).toLocaleDateString('es-MX',{month:'long',year:'numeric'});
+  const first=new Date(y,m,1); const last=new Date(y,m+1,0);
+  const startDow=(first.getDay()+6)%7; // Monday start
+  const dows=['L','M','M','J','V','S','D'];
+  let html=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
 
-    <div class="form-group">
-      <label class="form-label">tipo de prenda</label>
-      <div class="pill-group" id="f-type-pills">
-        ${TYPES.map(t=>`<div class="pill${selectedType===t?' active':''}" onclick="selectType('${t}')">${t}</div>`).join('')}
-      </div>
-    </div>
+  // delivery map
+  const delivMap={};
+  S.orders.filter(o=>getStatus(o)!=='done').forEach(o=>{ const k=o.delivery; if(!delivMap[k]) delivMap[k]=[]; delivMap[k].push(o); });
 
-    <div class="form-group">
-      <label class="form-label">talla</label>
-      <div class="pill-group" id="f-size-pills">
-        ${SIZES.map(s=>`<div class="pill${selectedSize===s?' active':''}" onclick="selectSize('${s}')">${s}</div>`).join('')}
-      </div>
-    </div>
+  // blanks
+  for(let i=0;i<startDow;i++) html+=`<div class="cal-day other-month"></div>`;
+  const todayD=new Date(); todayD.setHours(0,0,0,0);
+  for(let d=1;d<=last.getDate();d++){
+    const dateStr=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dd=new Date(y,m,d); dd.setHours(0,0,0,0);
+    const isToday=dd.getTime()===todayD.getTime();
+    const isSel=selectedCalDay===dateStr;
+    const orders=delivMap[dateStr]||[];
+    const dots=orders.slice(0,3).map(o=>{ const st=getStatus(o); const col=st==='late'?'#E06060':o.urgent?'var(--petal3)':'var(--sage3)'; return `<div class="cal-dot" style="background:${col}"></div>`; }).join('');
+    html+=`<div class="cal-day${isToday?' today':''}${isSel?' selected':''}" onclick="calSelectDay('${dateStr}')">${d}${dots?`<div class="cal-dots">${dots}</div>`:''}</div>`;
+  }
+  $('cal-grid').innerHTML=html;
 
-    <div class="form-group">
-      <label class="form-label">color de prenda</label>
-      <input class="form-input" id="f-color" list="f-color-list" placeholder="Blanca, negra, beige..." value="${o.color||''}">
-      <datalist id="f-color-list">${COLORS.map(c=>`<option value="${c}">`).join('')}</datalist>
-    </div>
+  // day detail
+  if(selectedCalDay && delivMap[selectedCalDay]){
+    $('cal-day-detail').innerHTML=`<div class="sec-label" style="margin-top:12px">entregas para ${fmtS(selectedCalDay)}</div>`+delivMap[selectedCalDay].map(o=>`
+      <div class="card2"><div style="display:flex;align-items:center;gap:10px;justify-content:space-between"><div><div style="font-size:13px;font-weight:500">${o.client}</div><div style="font-size:11px;color:var(--ink3)">${(o.items||[]).map(i=>i.type+' '+i.size).join(', ')}</div></div>${statusBadge(getStatus(o))}</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-xs btn-primary" onclick="openCobrar(${o.id})"><i class="ti ti-cash"></i> cobrar</button><button class="btn btn-xs btn-sage" onclick="markDone(${o.id})"><i class="ti ti-check"></i> entregar</button><button class="btn btn-xs" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button></div></div>`).join('');
+  } else { $('cal-day-detail').innerHTML=''; }
 
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">cantidad de piezas</label>
-        <input class="form-input" id="f-qty" type="number" min="1" value="${o.qty||1}">
-      </div>
-      <div class="form-group">
-        <label class="form-label">fecha de entrega</label>
-        <input class="form-input" id="f-delivery" type="date" value="${o.delivery||today0}" min="${today0}">
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">descripción del diseño / bordado</label>
-      <textarea class="form-input" id="f-design" placeholder="Describe el bordado, iniciales, diseño personalizado...">${o.design||''}</textarea>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">precio total</label>
-        <input class="form-input" id="f-total" type="number" min="0" placeholder="$0" value="${o.total||''}">
-      </div>
-      <div class="form-group">
-        <label class="form-label">anticipo recibido</label>
-        <input class="form-input" id="f-paid" type="number" min="0" placeholder="$0" value="${o.paid||0}">
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">contacto / teléfono (opcional)</label>
-      <input class="form-input" id="f-phone" placeholder="WhatsApp o teléfono" value="${o.phone||''}">
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">notas internas</label>
-      <input class="form-input" id="f-notes" placeholder="Referencia de imagen, detalles especiales..." value="${o.notes||''}">
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">urgente / prioritario</label>
-      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
-        <input type="checkbox" id="f-urgent" ${o.urgent?'checked':''} style="width:18px;height:18px;accent-color:var(--petal-dark)">
-        Marcar como urgente
-      </label>
-    </div>
-
-    <div style="display:flex;gap:10px;margin-top:8px;padding-top:8px">
-      <button class="btn btn-primary btn-full" onclick="saveOrder()">
-        <i class="ti ti-device-floppy"></i> guardar pedido
-      </button>
-      <button class="btn btn-icon" onclick="closeModal('modal-order')"><i class="ti ti-x"></i></button>
-    </div>
-  `;
+  // full list
+  const pending=S.orders.filter(o=>getStatus(o)!=='done').sort((a,b)=>new Date(a.delivery)-new Date(b.delivery));
+  $('cal-list').innerHTML=pending.length===0?emptyMini('Sin entregas pendientes 🎉'):pending.map(o=>{
+    const dl=new Date(o.delivery+'T00:00:00'); const d=daysTo(o.delivery); const dot=d<0?'u-red':d<=3?'u-amber':'u-green';
+    return `<div class="row-item"><div class="date-block"><div class="date-day">${dl.getDate()}</div><div class="date-mon">${dl.toLocaleDateString('es-MX',{month:'short'})}</div></div><div class="urgency-dot ${dot}"></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${o.client}</div><div style="font-size:11px;color:var(--ink3)">${(o.items||[]).map(i=>i.type+' '+i.size).join(', ')}</div></div><button class="btn btn-xs" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button></div>`;
+  }).join('');
 }
+function calPrev(){ calDate.setMonth(calDate.getMonth()-1); renderCalendar(); }
+function calNext(){ calDate.setMonth(calDate.getMonth()+1); renderCalendar(); }
+function calSelectDay(d){ selectedCalDay=selectedCalDay===d?null:d; renderCalendar(); }
 
-function selectType(t) {
-  selectedType = t;
-  document.querySelectorAll('#f-type-pills .pill').forEach(p => {
-    p.classList.toggle('active', p.textContent === t);
+/* ═══════════════════════════════════════════════
+   FINANCIALS
+═══════════════════════════════════════════════ */
+document.querySelectorAll('#fin-periods .period-chip').forEach(c=>{ c.addEventListener('click',()=>{ document.querySelectorAll('#fin-periods .period-chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); finPeriod=c.dataset.period; renderFinancials(); }); });
+
+function getPeriodOrders(){
+  const now=new Date(); const today=new Date(now); today.setHours(0,0,0,0);
+  return S.orders.filter(o=>{
+    const d=new Date(o.delivery+'T00:00:00');
+    if(finPeriod==='week'){ const s=new Date(today); s.setDate(s.getDate()-7); return d>=s; }
+    if(finPeriod==='month'){ return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); }
+    if(finPeriod==='3month'){ const s=new Date(today); s.setMonth(s.getMonth()-3); return d>=s; }
+    if(finPeriod==='year'){ return d.getFullYear()===now.getFullYear(); }
+    return true;
   });
 }
-function selectSize(s) {
-  selectedSize = s;
-  document.querySelectorAll('#f-size-pills .pill').forEach(p => {
-    p.classList.toggle('active', p.textContent === s);
+function getPeriodTransactions(){
+  const now=new Date(); const today=new Date(now); today.setHours(0,0,0,0);
+  return S.transactions.filter(t=>{
+    const d=new Date(t.date+'T00:00:00');
+    if(finPeriod==='week'){ const s=new Date(today); s.setDate(s.getDate()-7); return d>=s; }
+    if(finPeriod==='month'){ return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); }
+    if(finPeriod==='3month'){ const s=new Date(today); s.setMonth(s.getMonth()-3); return d>=s; }
+    if(finPeriod==='year'){ return d.getFullYear()===now.getFullYear(); }
+    return true;
   });
 }
 
-function saveOrder() {
-  const client   = $('f-client').value.trim();
-  const delivery = $('f-delivery').value;
-  const total    = parseFloat($('f-total').value) || 0;
-  const paid     = Math.min(parseFloat($('f-paid').value) || 0, total);
+function renderFinancials(){
+  const orders=getPeriodOrders();
+  const txs=getPeriodTransactions();
+  const totalIngresos=orders.reduce((a,o)=>a+o.paid,0);
+  const totalVentas=orders.reduce((a,o)=>a+o.total,0);
+  const totalPend=orders.reduce((a,o)=>a+(o.total-o.paid),0);
+  const ticket=orders.length?Math.round(totalVentas/orders.length):0;
+  const cobrados=orders.filter(o=>o.paid>=o.total).length;
 
-  if (!client)   { alert('Ingresa el nombre del cliente'); return; }
-  if (!delivery) { alert('Selecciona fecha de entrega'); return; }
-  if (!total)    { alert('Ingresa el precio total'); return; }
+  $('fin-stats').innerHTML=`
+    <div class="fin-stat"><div class="fin-stat-label">ingresos cobrados</div><div class="fin-stat-val mv-sage">${fmt(totalIngresos)}</div></div>
+    <div class="fin-stat"><div class="fin-stat-label">ventas totales</div><div class="fin-stat-val mv-petal">${fmt(totalVentas)}</div></div>
+    <div class="fin-stat"><div class="fin-stat-label">por cobrar</div><div class="fin-stat-val mv-latte">${fmt(totalPend)}</div></div>
+    <div class="fin-stat"><div class="fin-stat-label">ticket promedio</div><div class="fin-stat-val mv-blush">${fmt(ticket)}</div></div>
+    <div class="fin-stat"><div class="fin-stat-label">pedidos período</div><div class="fin-stat-val">${orders.length}</div></div>
+    <div class="fin-stat"><div class="fin-stat-label">pagados completo</div><div class="fin-stat-val">${cobrados}</div></div>`;
 
-  if (!state.clients.includes(client)) state.clients.push(client);
+  // Bar chart — last 6 weeks or months
+  const barData=buildBarData();
+  const maxVal=Math.max(...barData.map(b=>b.val),1);
+  $('fin-chart').innerHTML=barData.map(b=>{
+    const h=Math.round((b.val/maxVal)*90);
+    return `<div class="bar-col"><div class="bar" style="height:${h}px" title="${fmt(b.val)}"></div><div class="bar-label">${b.label}</div></div>`;
+  }).join('');
 
-  const data = {
-    client, delivery, total, paid,
-    product:  selectedType,
-    size:     selectedSize,
-    color:    $('f-color').value.trim(),
-    qty:      parseInt($('f-qty').value) || 1,
-    design:   $('f-design').value.trim(),
-    phone:    $('f-phone').value.trim(),
-    notes:    $('f-notes').value.trim(),
-    urgent:   $('f-urgent').checked,
-    status:   paid >= total ? 'done' : paid > 0 ? 'partial' : 'pending',
-    createdAt: new Date().toISOString(),
-  };
+  // Transactions
+  const sortedTx=[...txs].reverse().slice(0,20);
+  $('fin-transactions').innerHTML=sortedTx.length===0?emptyMini('Sin transacciones en este período'):sortedTx.map(t=>`
+    <div class="transaction-row">
+      <div><div style="font-size:13px;font-weight:500">${t.client}</div><div style="font-size:11px;color:var(--ink3)">${t.type} · ${fmtS(t.date)}</div></div>
+      <div style="font-size:13px;font-weight:500;color:var(--sage3)">+${fmt(t.amount)}</div>
+    </div>`).join('');
 
-  if (editingOrderId) {
-    const idx = state.orders.findIndex(o => o.id === editingOrderId);
-    state.orders[idx] = { ...state.orders[idx], ...data };
+  // Top clients
+  const byClient={};
+  orders.forEach(o=>{ if(!byClient[o.client]) byClient[o.client]={total:0,cobrado:0,orders:0}; byClient[o.client].total+=o.total; byClient[o.client].cobrado+=o.paid; byClient[o.client].orders++; });
+  const topC=Object.entries(byClient).sort((a,b)=>b[1].total-a[1].total).slice(0,5);
+  $('fin-top-clients').innerHTML=topC.length===0?emptyMini('Sin datos'):topC.map(([name,d],i)=>`
+    <div class="detail-row">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--petal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--petal3)">${i+1}</div>
+        <div><div style="font-size:13px;font-weight:500">${name}</div><div style="font-size:11px;color:var(--ink3)">${d.orders} pedido${d.orders!==1?'s':''}</div></div>
+      </div>
+      <div style="text-align:right"><div style="font-size:13px;font-weight:500;color:var(--petal3)">${fmt(d.total)}</div><div style="font-size:11px;color:var(--sage3)">${fmt(d.cobrado)} cobrado</div></div>
+    </div>`).join('');
+}
+
+function buildBarData(){
+  const now=new Date();
+  if(finPeriod==='week'||finPeriod==='month'){
+    // Last 6 weeks
+    const bars=[];
+    for(let w=5;w>=0;w--){
+      const start=new Date(now); start.setDate(start.getDate()-w*7-6); start.setHours(0,0,0,0);
+      const end=new Date(now); end.setDate(end.getDate()-w*7); end.setHours(23,59,59,999);
+      const val=S.transactions.filter(t=>{ const d=new Date(t.date+'T00:00:00'); return d>=start&&d<=end; }).reduce((a,t)=>a+t.amount,0);
+      bars.push({label:`S${6-w}`,val});
+    }
+    return bars;
   } else {
-    state.orders.push({ id: state.nextId++, ...data });
-  }
-
-  save();
-  closeModal('modal-order');
-  renderAll();
-}
-
-/* ═══════════════════════════════════════════════════════
-   COBRAR / PAY
-═══════════════════════════════════════════════════════ */
-function openCobrar(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  const rest = o.total - o.paid;
-  $('cobrar-body').innerHTML = `
-    <div class="card-soft" style="margin-bottom:16px">
-      <div style="font-weight:500;margin-bottom:8px">${o.client}</div>
-      <div class="detail-row"><span class="detail-label">Total del pedido</span><span class="detail-val">${fmt(o.total)}</span></div>
-      <div class="detail-row"><span class="detail-label">Ya pagado</span><span class="detail-val" style="color:var(--sage-dark)">${fmt(o.paid)}</span></div>
-      <div class="detail-row"><span class="detail-label">Falta por cobrar</span><span class="detail-val" style="color:var(--petal-dark)">${fmt(rest)}</span></div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">monto recibido ahora</label>
-      <input class="form-input" id="cobrar-amount" type="number" min="1" max="${rest}" value="${rest}" placeholder="${fmt(rest)}">
-    </div>
-    <div class="form-group">
-      <label class="form-label">método de pago</label>
-      <select class="form-input" id="cobrar-method">
-        <option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>PayPal</option>
-      </select>
-    </div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-sage btn-full" onclick="saveCobro(${id})"><i class="ti ti-check"></i> registrar pago</button>
-      <button class="btn btn-icon" onclick="closeModal('modal-cobrar')"><i class="ti ti-x"></i></button>
-    </div>
-  `;
-  openModal('modal-cobrar');
-}
-
-function saveCobro(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  const amount = parseFloat($('cobrar-amount').value) || 0;
-  if (amount <= 0) { alert('Ingresa un monto válido'); return; }
-  o.paid = Math.min(o.total, o.paid + amount);
-  if (o.paid >= o.total) o.status = 'done';
-  else o.status = 'partial';
-  save();
-  closeModal('modal-cobrar');
-  renderAll();
-}
-
-/* ═══════════════════════════════════════════════════════
-   MARK DONE / DELETE
-═══════════════════════════════════════════════════════ */
-function markDone(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  if (confirm(`¿Marcar el pedido de ${o.client} como entregado?`)) {
-    o.status = 'done';
-    save();
-    renderAll();
-  }
-}
-function deleteOrder(id) {
-  if (confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.')) {
-    state.orders = state.orders.filter(o => o.id !== id);
-    save();
-    renderAll();
+    // Last 6 months
+    const bars=[];
+    for(let i=5;i>=0;i--){
+      const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+      const val=S.transactions.filter(t=>{ const td=new Date(t.date+'T00:00:00'); return td.getMonth()===d.getMonth()&&td.getFullYear()===d.getFullYear(); }).reduce((a,t)=>a+t.amount,0);
+      bars.push({label:d.toLocaleDateString('es-MX',{month:'short'}),val});
+    }
+    return bars;
   }
 }
 
-/* ═══════════════════════════════════════════════════════
-   CALENDAR EXPORT (.ics)
-═══════════════════════════════════════════════════════ */
-function addToCalendar(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  const dateStr = o.delivery.replace(/-/g,'');
-  const nextDay = (() => {
-    const d = new Date(o.delivery+'T00:00:00');
-    d.setDate(d.getDate()+1);
-    return d.toISOString().split('T')[0].replace(/-/g,'');
-  })();
-  const title = `Entrega pauls: ${o.client} – ${o.product} ${o.size}`;
-  const desc  = [
-    `Cliente: ${o.client}`,
-    `Producto: ${o.product} talla ${o.size}`,
-    `Diseño: ${o.design||'sin descripción'}`,
-    `Total: ${fmt(o.total)} | Pagado: ${fmt(o.paid)} | Falta: ${fmt(o.total-o.paid)}`,
-    o.phone ? `Tel: ${o.phone}` : '',
-    o.notes ? `Notas: ${o.notes}` : '',
-  ].filter(Boolean).join('\\n');
-
-  const ics = [
-    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//pauls//pedidos//ES',
-    'BEGIN:VEVENT',
-    `UID:${id}-${Date.now()}@pauls`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
-    `DTSTART;VALUE=DATE:${dateStr}`,
-    `DTEND;VALUE=DATE:${nextDay}`,
-    `SUMMARY:${title}`,
-    `DESCRIPTION:${desc}`,
-    'END:VEVENT','END:VCALENDAR'
-  ].join('\r\n');
-
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href     = url;
-  a.download = `entrega-${o.client.replace(/\s+/g,'-').toLowerCase()}.ics`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-/* ═══════════════════════════════════════════════════════
-   RECEIPT / PRINT
-═══════════════════════════════════════════════════════ */
-function printReceipt(id) {
-  const o = state.orders.find(x => x.id === id);
-  if (!o) return;
-  const win = window.open('','_blank','width=380,height=600');
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    body{font-family:'DM Sans',sans-serif;max-width:320px;margin:30px auto;color:#3D3530;font-size:13px}
-    h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:28px;margin-bottom:4px}
-    .sub{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#9B8E87;margin-bottom:24px}
-    .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E8E0D4}
-    .total{font-weight:500;font-size:15px;padding-top:12px;display:flex;justify-content:space-between}
-    .footer{margin-top:24px;text-align:center;font-size:11px;color:#9B8E87;font-style:italic}
-    @media print{button{display:none}}
-  </style></head><body>
-  <h1>pauls<span style="color:#C8867A">.</span></h1>
-  <div class="sub">comprobante de pedido</div>
-  <div class="row"><span>Cliente</span><span><b>${o.client}</b></span></div>
-  <div class="row"><span>Producto</span><span>${o.product} · ${o.size} · ${o.qty||1} pza</span></div>
-  <div class="row"><span>Color</span><span>${o.color||'—'}</span></div>
-  <div class="row"><span>Diseño</span><span style="max-width:180px;text-align:right">${o.design||'—'}</span></div>
-  <div class="row"><span>Entrega</span><span>${fmtDate(o.delivery)}</span></div>
-  ${o.notes?`<div class="row"><span>Notas</span><span style="max-width:180px;text-align:right">${o.notes}</span></div>`:''}
-  <div class="row"><span>Total</span><span>${fmt(o.total)}</span></div>
-  <div class="row"><span>Anticipo</span><span>${fmt(o.paid)}</span></div>
-  <div class="total"><span>Resta pagar</span><span style="color:#C8867A">${fmt(o.total-o.paid)}</span></div>
-  <div class="footer">gracias por tu confianza 🌸<br>pauls handmade</div>
-  <br><button onclick="window.print()">🖨️ imprimir</button>
-  </body></html>`);
-  win.document.close();
-}
-
-/* ═══════════════════════════════════════════════════════
-   INVENTORY
-═══════════════════════════════════════════════════════ */
-function renderInventory() {
-  const needed = {};
-  state.orders.filter(o => getStatus(o) !== 'done').forEach(o => {
-    const key = `${o.product}-${o.size}`;
-    needed[key] = (needed[key]||0) + (parseInt(o.qty)||1);
-  });
-
-  const allKeys = new Set([...Object.keys(state.inventory), ...Object.keys(needed)]);
-  const sorted  = [...allKeys].sort();
-
-  $('inv-list').innerHTML = sorted.length === 0
-    ? emptyMini('Agrega prendas a tu inventario')
-    : sorted.map(key => {
-        const [prod, size] = key.split('-');
-        const item  = state.inventory[key] || { qty: 0, cost: 0 };
-        const have  = item.qty || 0;
-        const need  = needed[key] || 0;
-        const deficit = Math.max(0, need - have);
-        return `<div class="inv-item">
-          <div class="inv-label">
-            <div class="inv-name">${prod} <span style="color:var(--ink-light);font-weight:400">· ${size}</span></div>
-            ${need > 0 ? `<div class="inv-status" style="color:${deficit>0?'#A03030':'var(--sage-dark)'}">${deficit>0?`faltan ${deficit}`:'✓ cubierto'} (pedido: ${need})</div>` : ''}
-            ${item.cost ? `<div class="inv-status">costo: ${fmt(item.cost)}/pza</div>` : ''}
-          </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeInv('${key}',-1)">−</button>
-            <span class="qty-val">${have}</span>
-            <button class="qty-btn" onclick="changeInv('${key}',1)">+</button>
-          </div>
-        </div>`;
-      }).join('');
-
-  // needs to buy
-  const compras = Object.entries(needed)
-    .map(([key,qty]) => { const have=(state.inventory[key]?.qty||0); return { key, qty, have, deficit: qty-have }; })
-    .filter(x => x.deficit > 0)
-    .sort((a,b) => b.deficit - a.deficit);
-
-  $('needs-card').innerHTML = compras.length === 0
-    ? emptyMini('Todo el inventario está cubierto ✓')
-    : `<div class="section-label" style="margin-bottom:12px">lista de compras</div>` +
-      compras.map(c => {
-        const [prod, size] = c.key.split('-');
-        return `<div class="detail-row">
-          <span>${prod} talla ${size}</span>
-          <span class="detail-val" style="color:var(--petal-dark)">${c.deficit} pza${c.deficit!==1?'s':''}</span>
-        </div>`;
-      }).join('');
-
-  // summary by type
-  const byType = {};
-  for (const [key, item] of Object.entries(state.inventory)) {
-    const [prod] = key.split('-');
-    byType[prod] = (byType[prod]||0) + (item.qty||0);
-  }
-  $('inv-summary').innerHTML = Object.keys(byType).length === 0
-    ? emptyMini('Sin datos aún')
-    : Object.entries(byType).map(([t,q]) =>
-        `<div class="detail-row"><span>${t}</span><span class="detail-val">${q} pza${q!==1?'s':''}</span></div>`
-      ).join('');
-}
-
-function changeInv(key, delta) {
-  if (!state.inventory[key]) state.inventory[key] = { qty: 0, cost: 0 };
-  state.inventory[key].qty = Math.max(0, (state.inventory[key].qty||0) + delta);
-  save();
-  renderInventory();
-  renderInventoryAlerts();
-}
-
-function openAddInventory() {
-  invSelectedSize = 'M';
-  $('inv-type').value = '';
-  $('inv-qty').value  = '1';
-  $('inv-cost').value = '';
-  document.querySelectorAll('#inv-size-pills .pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.size === invSelectedSize);
-  });
-  openModal('modal-inv');
-}
-
-document.querySelectorAll('#inv-size-pills .pill').forEach(p => {
-  p.addEventListener('click', () => {
-    invSelectedSize = p.dataset.size;
-    document.querySelectorAll('#inv-size-pills .pill').forEach(x => x.classList.remove('active'));
-    p.classList.add('active');
-  });
-});
-
-function saveInventoryItem() {
-  const type = $('inv-type').value.trim();
-  if (!type) { alert('Ingresa el tipo de prenda'); return; }
-  const key  = `${type}-${invSelectedSize}`;
-  const qty  = parseInt($('inv-qty').value) || 1;
-  const cost = parseFloat($('inv-cost').value) || 0;
-  if (!state.inventory[key]) state.inventory[key] = { qty: 0, cost: 0 };
-  state.inventory[key].qty  += qty;
-  if (cost) state.inventory[key].cost = cost;
-  save();
-  closeModal('modal-inv');
-  renderInventory();
-  renderInventoryAlerts();
-}
-
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    CLIENTS
-═══════════════════════════════════════════════════════ */
-function renderClients() {
-  const data = {};
-  state.orders.forEach(o => {
-    if (!data[o.client]) data[o.client] = { orders: 0, total: 0, pending: 0, phone: o.phone||'' };
-    data[o.client].orders++;
-    data[o.client].total += o.total;
-    data[o.client].pending += Math.max(0, o.total - o.paid);
-    if (o.phone) data[o.client].phone = o.phone;
-  });
-
-  $('clients-list').innerHTML = Object.keys(data).length === 0
-    ? `<div class="empty-state anim-in">
-        <div class="empty-state-icon"><i class="ti ti-users"></i></div>
-        <div class="empty-state-title">sin clientes aún</div>
-        <div class="empty-state-sub">Los clientes aparecen automáticamente cuando agregas pedidos.</div>
-       </div>`
-    : Object.entries(data).sort((a,b)=>b[1].pending-a[1].pending).map(([name, d]) => `
-      <div class="card" style="margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div class="client-avatar" style="width:44px;height:44px;font-size:18px">${initials(name)}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:500;font-size:14px">${name}</div>
-            <div style="font-size:11px;color:var(--ink-light)">${d.orders} pedido${d.orders!==1?'s':''} · total ${fmt(d.total)}</div>
-            ${d.phone?`<div style="font-size:11px;color:var(--ink-light)">${d.phone}</div>`:''}
-          </div>
-          ${d.pending>0 ? `<div style="text-align:right;flex-shrink:0">
-            <div style="font-size:13px;font-weight:500;color:var(--petal-dark)">${fmt(d.pending)}</div>
-            <div style="font-size:10px;color:var(--ink-light)">por cobrar</div>
-          </div>` : `<span class="badge b-done">al corriente</span>`}
+═══════════════════════════════════════════════ */
+function renderClients(){
+  const data={};
+  S.orders.forEach(o=>{ if(!data[o.client]) data[o.client]={orders:0,total:0,pending:0,phone:o.phone||'',ig:o.instagram||''}; data[o.client].orders++; data[o.client].total+=o.total; data[o.client].pending+=Math.max(0,o.total-o.paid); if(o.phone) data[o.client].phone=o.phone; if(o.instagram) data[o.client].ig=o.instagram; });
+  $('clients-list').innerHTML=Object.keys(data).length===0?`<div class="empty-state"><div class="empty-icon"><i class="ti ti-users"></i></div><div class="empty-title">sin clientes aún</div><div class="empty-sub">Se llenan automáticamente al crear pedidos.</div></div>`:Object.entries(data).sort((a,b)=>b[1].pending-a[1].pending).map(([name,d])=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div class="client-av" style="width:44px;height:44px;font-size:18px">${initials(name)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:500;font-size:14px">${name}</div>
+          <div style="font-size:11px;color:var(--ink3)">${d.orders} pedido${d.orders!==1?'s':''} · total ${fmt(d.total)}</div>
+          ${d.ig?`<div style="font-size:11px;color:var(--ink3)">${d.ig}</div>`:''}
+          ${d.phone?`<div style="font-size:11px;color:var(--ink3)">${d.phone}</div>`:''}
         </div>
-        ${d.phone ? `<button class="btn btn-sm" onclick="window.open('https://wa.me/52${d.phone.replace(/\D/g,'')}','_blank')">
-          <i class="ti ti-brand-whatsapp" style="color:#25D366"></i> WhatsApp</button>` : ''}
-      </div>`).join('');
+        ${d.pending>0?`<div style="text-align:right"><div style="font-size:13px;font-weight:500;color:var(--petal3)">${fmt(d.pending)}</div><div style="font-size:10px;color:var(--ink3)">por cobrar</div></div>`:`<span class="badge b-done">al corriente</span>`}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${d.ig?`<button class="btn btn-sm" onclick="window.open('https://www.instagram.com/${d.ig.replace('@','')}','_blank')"><i class="ti ti-brand-instagram" style="color:#E1306C"></i> ${d.ig}</button>`:''}
+        ${d.phone?`<button class="btn btn-sm" onclick="window.open('https://wa.me/52${d.phone.replace(/\\D/g,'')}','_blank')"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i> WhatsApp</button>`:''}
+      </div>
+    </div>`).join('');
 }
 
-/* ═══════════════════════════════════════════════════════
-   CALENDAR TAB
-═══════════════════════════════════════════════════════ */
-function renderCalendarTab() {
-  const items = state.orders
-    .filter(o => getStatus(o) !== 'done')
-    .sort((a,b) => new Date(a.delivery)-new Date(b.delivery));
-
-  $('cal-list').innerHTML = items.length === 0
-    ? emptyMini('No hay entregas pendientes 🎉')
-    : items.map(o => {
-        const dl = new Date(o.delivery+'T00:00:00');
-        const d  = daysUntil(o.delivery);
-        const st = getStatus(o);
-        return `<div class="upcoming-item">
-          <div class="upcoming-date-block">
-            <div class="upcoming-day">${dl.getDate()}</div>
-            <div class="upcoming-month">${dl.toLocaleDateString('es-MX',{month:'short'})}</div>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:500">${o.client}</div>
-            <div style="font-size:11px;color:var(--ink-light)">${o.product} ${o.size} · ${o.urgent?'🔴 urgente':''}${d<0?` · retrasado ${Math.abs(d)}d`:d===0?' · hoy':''}</div>
-            <div style="margin-top:4px">${statusBadge(st)}</div>
-          </div>
-          <button class="btn btn-sm" onclick="addToCalendar(${o.id})"><i class="ti ti-calendar-plus"></i></button>
-        </div>`;
-      }).join('');
-}
-
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    SEARCH
-═══════════════════════════════════════════════════════ */
-$('search-btn').addEventListener('click', () => {
-  $('search-input').value = '';
-  $('search-results').innerHTML = '';
-  openModal('modal-search');
-  setTimeout(() => $('search-input').focus(), 300);
+═══════════════════════════════════════════════ */
+$('search-btn').addEventListener('click',()=>{ $('search-input').value=''; $('search-results').innerHTML=''; openModal('modal-search'); setTimeout(()=>$('search-input').focus(),350); });
+$('search-input').addEventListener('input',()=>{
+  const q=$('search-input').value.toLowerCase().trim();
+  if(!q){ $('search-results').innerHTML=''; return; }
+  const res=S.orders.filter(o=>o.client.toLowerCase().includes(q)||(o.items||[]).some(i=>(i.design||'').toLowerCase().includes(q)||(i.type||'').toLowerCase().includes(q))||(o.notes||'').toLowerCase().includes(q));
+  $('search-results').innerHTML=res.length===0?emptyMini('Sin resultados'):res.map(o=>`<div class="card2" style="cursor:pointer;margin-bottom:8px" onclick="closeModal('modal-search');switchTab('orders');setTimeout(()=>editOrder(${o.id}),200)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-weight:500;font-size:14px">${o.client}</div><div style="font-size:12px;color:var(--ink3)">${(o.items||[]).map(i=>i.type+' '+i.size).join(', ')} · ${fmtS(o.delivery)}</div>${(o.items||[]).filter(i=>i.design).map(i=>`<div style="font-size:12px;color:var(--ink2);font-style:italic">"${i.design.slice(0,35)}"</div>`).join('')}</div>${statusBadge(getStatus(o))}</div></div>`).join('');
 });
 
-$('search-input').addEventListener('input', () => {
-  const q = $('search-input').value.toLowerCase().trim();
-  if (!q) { $('search-results').innerHTML = ''; return; }
-  const results = state.orders.filter(o =>
-    o.client.toLowerCase().includes(q) ||
-    (o.design||'').toLowerCase().includes(q) ||
-    (o.product||'').toLowerCase().includes(q) ||
-    (o.notes||'').toLowerCase().includes(q)
-  );
-  $('search-results').innerHTML = results.length === 0
-    ? emptyMini('Sin resultados')
-    : results.map(o => `
-      <div class="card" style="margin-bottom:10px;cursor:pointer" onclick="closeModal('modal-search');editOrder(${o.id})">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div>
-            <div style="font-weight:500;font-size:14px">${o.client}</div>
-            <div style="font-size:12px;color:var(--ink-light)">${o.product} ${o.size} · ${fmtDateShort(o.delivery)}</div>
-            ${o.design?`<div style="font-size:12px;color:var(--ink-light);font-style:italic;margin-top:2px">"${o.design.slice(0,40)}"</div>`:''}
-          </div>
-          ${statusBadge(getStatus(o))}
-        </div>
-      </div>`).join('');
-});
-
-/* ═══════════════════════════════════════════════════════
-   EXPORT CSV
-═══════════════════════════════════════════════════════ */
-function exportCSV() {
-  if (state.orders.length === 0) { alert('No hay pedidos para exportar'); return; }
-  const headers = ['ID','Cliente','Producto','Talla','Color','Cantidad','Diseño','Total','Pagado','Falta','Entrega','Estado','Notas'];
-  const rows = state.orders.map(o => [
-    o.id, o.client, o.product, o.size, o.color||'', o.qty||1,
-    `"${(o.design||'').replace(/"/g,'""')}"`,
-    o.total, o.paid, o.total-o.paid, o.delivery, getStatus(o),
-    `"${(o.notes||'').replace(/"/g,'""')}"`
-  ].join(','));
-  const csv = [headers.join(','), ...rows].join('\n');
-  const blob = new Blob(['\uFEFF'+csv], { type: 'text/csv;charset=utf-8' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href     = url;
-  a.download = `pauls-pedidos-${todayStr()}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
+/* ═══════════════════════════════════════════════
+   EXPORT / IMPORT
+═══════════════════════════════════════════════ */
+function exportCSV(){
+  if(!S.orders.length){ alert('No hay pedidos'); return; }
+  const headers=['ID','Cliente','Prenda','Talla','Color','Diseño','Cant','Total','Pagado','Falta','Entrega','Estado','Instagram','WA','Notas'];
+  const rows=S.orders.flatMap(o=>(o.items||[{type:o.product||'',size:o.size||'',color:o.color||'',design:o.design||'',qty:o.qty||1}]).map(i=>[o.id,o.client,i.type,i.size,i.color||'',`"${(i.design||'').replace(/"/g,'""')}"`,i.qty||1,o.total,o.paid,o.total-o.paid,o.delivery,getStatus(o),o.instagram||'',o.phone||'',`"${(o.notes||'').replace(/"/g,'""')}"`].join(',')));
+  const csv=[headers.join(','),...rows].join('\n');
+  dl('\uFEFF'+csv,'text/csv',`pauls-${todayStr()}.csv`);
+}
+function exportJSON(){
+  S.lastBackup=new Date().toISOString(); save();
+  dl(JSON.stringify(S,null,2),'application/json',`pauls-respaldo-${todayStr()}.json`);
+  const lb=$('last-backup-label'); if(lb) lb.textContent=`último respaldo: ahora ✓`;
+}
+function importJSON(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=ev=>{ try{ const d=JSON.parse(ev.target.result); S={...S,...d}; save(); renderAll(); alert('✓ Respaldo importado correctamente'); }catch(er){ alert('Error al leer el archivo'); } }; r.readAsText(f);
+}
+function dl(content,type,name){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click();
 }
 
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    RENDER ALL
-═══════════════════════════════════════════════════════ */
-function renderAll() {
-  renderDashboard();
-  if (activeTab === 'orders')    renderOrders();
-  if (activeTab === 'inventory') renderInventory();
-  if (activeTab === 'clients')   renderClients();
-  if (activeTab === 'calendar')  renderCalendarTab();
+═══════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════════════ */
+function renderSettings(){
+  // sync dark toggle
+  const dt=$('dark-toggle');
+  if(dt) dt.checked=S.dark;
+  // last backup
+  const lb=$('last-backup-label');
+  if(lb) lb.textContent=S.lastBackup?`último respaldo: ${new Date(S.lastBackup).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:'último respaldo: nunca';
 }
 
-/* ═══════════════════════════════════════════════════════
+function toggleDark(val){
+  S.dark=val; save(); applyTheme();
+}
+
+function dangerClearAll(){
+  if(!confirm('¿Segura que quieres borrar TODO?\n\nEsto eliminará todos tus pedidos, inventario y clientes.\n\nDescarga un respaldo primero.')) return;
+  if(!confirm('Última confirmación: ¿borrar absolutamente todo?')) return;
+  S={ orders:[], inventory:{}, clients:[], transactions:[], nextId:1, dark:S.dark };
+  save(); renderAll(); alert('Datos eliminados. La app quedó en blanco.');
+}
+
+function renderAll(){
+  renderDashboard();
+  if(activeTab==='orders')     renderOrders();
+  if(activeTab==='inventory')  renderInventory();
+  if(activeTab==='calendar')   renderCalendar();
+  if(activeTab==='financials') renderFinancials();
+  if(activeTab==='clients')    renderClients();
+  if(activeTab==='settings')   renderSettings();
+}
+
+/* ═══════════════════════════════════════════════
    INIT
-═══════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════ */
 load();
+applyTheme();
 renderAll();
-// Initial tab render so dashboard always loads correctly
 switchTab('dashboard');
 </script>
 </body>
