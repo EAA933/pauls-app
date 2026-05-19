@@ -53,8 +53,13 @@ html, body {
 }
 
 /* ─── LAYOUT ─────────────────────────────────────────── */
-.app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
-
+.app {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  position: relative;
+  margin: 0 auto;
+}
 /* ─── HEADER ─────────────────────────────────────────── */
 .header {
   background: var(--cream);
@@ -415,7 +420,148 @@ textarea.form-input { resize: none; min-height: 72px; }
   to   { opacity: 1; transform: translateY(0); }
 }
 .anim-in { animation: fadeUp 0.25s ease both; }
+/* ═══════════════════════════════════════
+   IPAD / TABLET RESPONSIVE
+═══════════════════════════════════════ */
 
+@media (min-width: 768px) {
+
+  .app {
+    max-width: 100%;
+    padding-bottom: 90px;
+  }
+
+  .tab-content {
+    padding: 28px;
+  }
+
+  .display-title {
+    font-size: 42px;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .metric {
+    padding: 18px;
+  }
+
+  .metric-value {
+    font-size: 32px;
+  }
+
+  .quick-strip {
+    gap: 14px;
+  }
+
+  .quick-card {
+    min-width: 140px;
+    padding: 18px;
+  }
+
+  .order-detail-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card,
+  .card-soft,
+  .order-card {
+    border-radius: 22px;
+  }
+
+  .bottom-nav {
+    max-width: 100%;
+    left: 0;
+    right: 0;
+  }
+
+  .nav {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    max-width: 140px;
+  }
+
+  .modal {
+    max-width: 720px;
+    border-radius: 28px;
+    margin-bottom: 20px;
+  }
+
+  .fab {
+    right: 30px;
+    bottom: 100px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   IPAD HORIZONTAL
+═══════════════════════════════════════ */
+
+@media (min-width: 1024px) and (orientation: landscape) {
+
+  .tab-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  #tab-dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  #tab-dashboard .display-title,
+  #tab-dashboard .metric-grid,
+  #tab-dashboard .quick-strip {
+    grid-column: 1 / -1;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .order-card {
+    transition: transform 0.2s ease;
+  }
+
+  .order-card:hover {
+    transform: translateY(-2px);
+  }
+
+  #orders-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  #clients-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  #inv-list-wrap,
+  #needs-card,
+  #inv-summary {
+    max-width: 1000px;
+    margin: 0 auto 20px;
+  }
+
+  .header {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
 @media (max-width: 360px) { .form-row { grid-template-columns: 1fr; } }
 </style>
 </head>
